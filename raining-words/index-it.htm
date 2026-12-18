@@ -2019,7 +2019,7 @@ body:has(.splash) #startLanguage{display:block}
 <div id="curtain" aria-live="polite"><small></small><b></b></div>
 <div id="newLook" hidden role="status"><div></div><span>Nuovo look<b></b></span></div>
 <a id="startLanguage" href="index.htm" hreflang="en" lang="en" aria-label="English" title="English">EN</a>
-<button id="startSound" title="Audio e musica" aria-haspopup="dialog">♫ Audio attivo</button>
+<button id="startSound" title="Audio e musica" aria-haspopup="dialog">♫ Tocca per ascoltare</button>
 <dialog id="mixer" aria-labelledby="audioTitle">
  <div class="mixPanel">
   <button id="closeMixer" aria-label="Chiudi le impostazioni audio" autofocus>×</button>
@@ -2399,7 +2399,7 @@ body:has(.splash) #startLanguage{display:block}
                 // Save migration belongs to the game that understands the new schema.
                 // Never reset game data in response to a server version change.
                 const key = 'rw_it_release_schema_' + CAREER_SCHEMA;
-                const previous = localStorage.getItem(key) || '20261218113218';
+                const previous = localStorage.getItem(key) || '20261218114148';
                 if (previous === build || refreshed === build) {
                     localStorage.setItem(key, build);
                     return;
@@ -7117,20 +7117,42 @@ const soundscape=(()=>{
  }catch{}
  const labels={master:'Generale',music:'Musica',weather:'Meteo',effects:'Effetti',cat:'Gatto'};
  const cache=new Map(),layers=new Map(),gains={},last={},active=new Set();
- let ctx,season=-1,storm=true,flood=0,take=0,mixerPaused=false,loading=false;
+ let ctx,season=-1,storm=true,flood=0,take=0,mixerPaused=false;
  const silent=()=>settings.muted||!settings.master;
  function save(){try{localStorage.setItem(storage,JSON.stringify(settings))}catch{}}
  function ramp(g,v,sec=.045){g.gain.setTargetAtTime(v,ctx.currentTime,sec)}
+ const [enable,off,musicOff,loading,playing,retry,audioLabel,unmute,mute]=["Tocca per ascoltare", "Audio spento", "Musica disattivata", "Caricamento…", "In riproduzione", "Tocca per riprovare", "Audio e musica", "Attiva audio", "Disattiva audio"];
+ let clockActive=false,probe,failed=false;
  function status(){
-   const on=!!ctx&&!silent()&&ctx.state==='running';
+   const track=layers.get('music');
+   const running=!document.hidden&&!silent()&&ctx?.state==='running'&&clockActive;
+   const on=Boolean(running&&settings.music&&track?.source&&ctx.currentTime>track.started);
+   const state=silent()?off:!settings.music?musicOff:failed?retry:on?playing:
+     ctx?.state==='running'&&track?loading:enable;
    button.setAttribute('aria-pressed',String(on));
-   button.title=on?'Audio e musica':'Audio e musica · tocca per ascoltare';
-   splash.textContent=settings.muted?'♫  Audio spento':'♫  Audio attivo';
-   $('muteAll').textContent=settings.muted?'Attiva audio':'Disattiva audio';
-   $('muteAll').setAttribute('aria-pressed',String(settings.muted));
+   button.title=audioLabel+' · '+state;
+   button.setAttribute('aria-label',button.title);
+   splash.textContent='♫  '+state;
+   $('muteAll').textContent=silent()?unmute:mute;
+   $('muteAll').setAttribute('aria-pressed',String(silent()));
    $('dynamic').checked=settings.dynamic;
    $('song').textContent=titles[Math.max(0,season)];
-   $('songState').textContent=settings.muted?'Audio disattivato':!settings.master||!settings.music?'Musica disattivata':loading?'Caricamento musica…':on?'In riproduzione':'Musica della stagione';
+   $('songState').textContent=state;
+ }
+ // Confirm the audio renderer is advancing after a start or interruption.
+ function checkClock(){
+   clearTimeout(probe);
+   clockActive=false;
+   status();
+   if(ctx.state!=='running'||document.hidden||silent())return;
+   const start=ctx.currentTime;
+   function check(){
+     if(ctx.state!=='running'||document.hidden||silent())return;
+     clockActive=ctx.currentTime>start;
+     if(!clockActive){failed=true}
+     status();
+   }
+   probe=setTimeout(check,240);
  }
  function mix(){
    if(ctx)for(const k in labels)ramp(gains[k],k==='master'&&settings.muted?0:settings[k]/100);
@@ -7168,8 +7190,8 @@ const soundscape=(()=>{
      return;
    }
    const record={name,level};
-   if(key==='music')loading=true;
-   retire(key);layers.set(key,record);
+   if(key==='music')failed=false;
+   retire(key);layers.set(key,record);status();
    try{
      const sample=await buffer(name);
      if(layers.get(key)!==record)return;
@@ -7177,14 +7199,26 @@ const soundscape=(()=>{
      record.source=source;record.gain=gain;
      source.buffer=sample;source.loop=true;gain.gain.value=0;
      source.connect(gain);gain.connect(gains[bus]);
-     source.onended=()=>{source.disconnect();gain.disconnect()};
-     source.start();ramp(gain,preview?.source?record.level*.08:record.level,key==='music'?.43:.68);
-   }catch(e){console.warn('Track unavailable',name,e);if(layers.get(key)===record)layers.delete(key)}
-   finally{if(key==='music'&&name==='season'+season){loading=false;status()}}
+     source.onended=()=>{
+       source.disconnect();gain.disconnect();
+       if(layers.get(key)===record){layers.delete(key);status()}
+     };
+     source.start();
+     record.started=ctx.currentTime;
+     ramp(gain,preview?.source?record.level*.08:record.level,key==='music'?.43:.68);
+     if(key==='music')checkClock();
+   }catch(e){
+     console.warn('Track unavailable',name,e);
+     if(layers.get(key)===record){
+       layers.delete(key);
+       if(key==='music')failed=true;
+       status();
+     }
+   }
  }
  function beds(){
-   if(!ctx||season<0||silent())return;
-   if(settings.music)loop('music','season'+season,'music',storm?.87:1);
+   if(!ctx||silent())return;
+   if(settings.music)loop('music','season'+Math.max(0,season),'music',storm?.87:1);
    else retire('music');
    if(settings.weather){
      loop('rain','rain','weather',settings.dynamic?(storm?.36:.04):.21);
@@ -7199,6 +7233,7 @@ const soundscape=(()=>{
    if(document.hidden||silent())return;
    try{
      if(!ctx){
+       try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
        ctx=new (window.AudioContext||window.webkitAudioContext)();
        const limiter=ctx.createDynamicsCompressor();
        limiter.threshold.value=-8;limiter.ratio.value=5;limiter.attack.value=.008;limiter.release.value=.24;
@@ -7207,12 +7242,25 @@ const soundscape=(()=>{
          const gain=ctx.createGain();gains[key]=gain;gain.gain.value=settings[key]/100;
          gain.connect(key==='master'?limiter:gains.master);
        }
-       ctx.onstatechange=status;
+       ctx.onstatechange=()=>{
+         if(ctx.state==='running'&&!document.hidden&&!silent())beds();
+         checkClock();
+       };
      }
-     if(ctx.state!=='running')await ctx.resume();
+     failed=false;
+     if(ctx.state!=='running'){
+       const resume=ctx.resume();
+       // Start a one-frame buffer synchronously inside the activating gesture.
+       const prime=ctx.createBufferSource();
+       prime.buffer=ctx.createBuffer(1,1,ctx.sampleRate);
+       prime.connect(ctx.destination);prime.start();
+       await resume;
+     }
+     if(document.hidden||silent()||ctx.state!=='running'){status();return}
      if((!layers.has('music')&&settings.music)||(!layers.has('rain')&&settings.weather))beds();
-     status();
-   }catch(e){$('songState').textContent='Tocca per attivare l’audio';console.warn(e)}
+     if(!clockActive)checkClock();
+     else status();
+   }catch(e){failed=true;status();console.warn(e)}
  }
  async function play(name,bus='effects',vol=.65,cool=.13,delay=0,speed=1,group=name){
    if(!ctx||ctx.state!=='running'||silent()||!settings[bus]||document.hidden||active.size>=10)return;
@@ -7342,7 +7390,7 @@ const soundscape=(()=>{
  }
  $('dynamic').onchange=e=>{stopPreview();settings.dynamic=e.target.checked;mix();beds()};
  $('muteAll').onclick=()=>{
-   stopPreview();settings.muted=!settings.muted;
+   stopPreview();settings.muted=!silent();
    if(!settings.muted&&!settings.master){settings.master=78;const r=$('channels').querySelector('input');r.value=78;r.dispatchEvent(new Event('input'))}
    mix();
    if(!settings.muted){unlock();beds()}
@@ -7356,13 +7404,18 @@ const soundscape=(()=>{
  button.onclick=show;splash.onclick=show;
  document.addEventListener('visibilitychange',()=>{
    if(!ctx)return;
-   if(document.hidden){stopPreview();ctx.suspend()}else if(!silent())unlock();
+   if(document.hidden){stopPreview();checkClock();ctx.suspend()}else if(!silent())unlock();
  });
- const gesture=()=>{if(!ctx||ctx.state!=='running')unlock()};
+ window.addEventListener('pageshow',e=>{if(e.persisted&&ctx)unlock()});
+ const gesture=e=>{
+   if(e.target.closest?.('a'))return;
+   if(!ctx||ctx.state!=='running'||failed)unlock();
+ };
+ document.addEventListener('touchend',gesture,{capture:true,passive:true});
  document.addEventListener('pointerup',gesture,true);
  document.addEventListener('keydown',gesture,true);
  document.addEventListener('click',e=>{
-   gesture();
+   gesture(e);
    if(e.target.closest('#mixer,#sound,#startSound'))return;
    if(e.target.closest('button,.letter-tile,.collapsible-header,.input-slot,.ws-len-chip,.cat-look-btn'))play('tap','effects',.5,.04,0,[.93,1,1.12][take++%3]);
  },true);
@@ -7629,7 +7682,7 @@ const lightButton=document.createElement('button');
 lightButton.id='lightMode';lightButton.type='button';
 lightButton.innerHTML='<span>Effetti ridotti<small>Meno movimento sullo sfondo, lettere sempre fluide</small></span><i></i>';
 document.getElementById('menuBody').append(lightButton);
-let simple=matchMedia('(pointer:coarse)').matches||navigator.hardwareConcurrency<=4;
+let simple=false;
 try{const saved=localStorage.getItem('rw_it_stormlight_light');if(saved!==null)simple=saved==='1'}catch{}
 function lightMode(value){
  simple=value;document.body.classList.toggle('lightMode',value);
