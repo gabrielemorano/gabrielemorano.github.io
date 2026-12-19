@@ -2395,7 +2395,7 @@ body:has(.splash) #startLanguage{display:block}
                 // Save migration belongs to the game that understands the new schema.
                 // Never reset game data in response to a server version change.
                 const key = 'rw_release_schema_' + CAREER_SCHEMA;
-                const previous = localStorage.getItem(key) || '20261218114148';
+                const previous = localStorage.getItem(key) || '20261219072838';
                 if (previous === build || refreshed === build) {
                     localStorage.setItem(key, build);
                     return;
@@ -2727,7 +2727,7 @@ body:has(.splash) #startLanguage{display:block}
 
         // --- Tutorial ---
         const TUTORIAL_KEY = 'raining-words-tutorial-done';
-        const TUTORIAL_LETTERS = ["S","W","O","R","D"];
+        const TUTORIAL_LETTERS = ["D","W","R","S","O"];
         const TUTORIAL_COLUMNS = [3,6,9,12,5];
         let _tutLetterIdx = 0;
 
@@ -3149,7 +3149,7 @@ body:has(.splash) #startLanguage{display:block}
 
         // Spawn falling letters — reads from pre-rolled season queue
         function spawnLetter() {
-            // Tutorial: spawn forced S-W-O-R-D letters one at a time
+            // Tutorial: spawn the tutorial letters one at a time
             if (gameState.tutorial.enabled && _tutLetterIdx < TUTORIAL_LETTERS.length) {
                 // Only spawn if no other falling letters on screen (one at a time)
                 if (gameState.fallingLetters.length > 0) return;
