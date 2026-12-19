@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="196 204 853 850" width="853" height="850">
+  <title>Maptero</title>
+  <defs>
+    <!-- gap between the two documents -->
+    <mask id="m-back" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+      <rect x="0" y="0" width="1254" height="1254" fill="#fff"/>
+      <path d="M540 314 H875 A80 80 0 0 1 955 394 V868 A80 80 0 0 1 875 948 H605 A70 70 0 0 1 535 878 L468 386 A72 72 0 0 1 540 314 Z" fill="#000" stroke="#000" stroke-width="48" stroke-linejoin="round"/>
+    </mask>
+    <!-- gap around the microphone, plus the list cut-outs -->
+    <mask id="m-front" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+      <rect x="0" y="0" width="1254" height="1254" fill="#fff"/>
+      <g fill="#000" stroke="#000" stroke-width="48" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="297" y="375" width="257" height="449" rx="128.5"/>
+        <path d="M237.5 655 V697.5 A186.5 186.5 0 0 0 610.5 697.5 V655" fill="none" stroke-width="99"/>
+        <path d="M426 900 V1011" fill="none" stroke-width="100"/>
+      </g>
+      <g stroke="#000" stroke-width="36" stroke-linecap="round" fill="none">
+        <path d="M723 500 H863 M723 638 H863 M723 783 H863"/>
+      </g>
+      <circle cx="645" cy="499" r="23" fill="#000"/>
+    </mask>
+  </defs>
+  <g fill="#4f46e5">
+    <rect x="555" y="220" width="478" height="606" rx="88" mask="url(#m-back)"/>
+    <path d="M540 314 H875 A80 80 0 0 1 955 394 V868 A80 80 0 0 1 875 948 H605 A70 70 0 0 1 535 878 L468 386 A72 72 0 0 1 540 314 Z" mask="url(#m-front)"/>
+    <rect x="297" y="375" width="257" height="449" rx="128.5"/>
+    <path d="M237.5 655 V697.5 A186.5 186.5 0 0 0 610.5 697.5 V655" fill="none" stroke="#4f46e5" stroke-width="51" stroke-linecap="round"/>
+    <rect x="400" y="905" width="52" height="85"/>
+    <rect x="306" y="984" width="240" height="54" rx="27"/>
+  </g>
+</svg>
