@@ -2008,6 +2008,43 @@ body:has(.splash) .landscape,.lightMode .landscape{display:none}
 #startLanguage{display:none;position:fixed;left:max(15px,env(safe-area-inset-left));top:max(15px,env(safe-area-inset-top));z-index:10002;border-radius:30px;background:#041727da;color:var(--gold);font:700 14px/40px system-ui;text-align:center;width:52px;border:1px solid var(--line);text-decoration:none}
 body:has(.splash) #startLanguage{display:block}
 #startLanguage:focus-visible,#langSwitch:focus-visible{outline:2px solid #ffe197}
+</style><style>
+/* Desktop guide occupies the space formerly reserved below the board. */
+@media (min-width:751px) and (hover:hover) and (pointer:fine){
+ body:has(.desktopGuide){--extra:84px}
+ body:has(.desktopGuide) .game-area{margin-bottom:0}
+ .tutorial-bar.desktopGuide{
+   position:relative;inset:auto;z-index:5;flex:0 0 74px;max-height:none;overflow:visible;
+   width:min(100%,960px);margin:10px auto 0;padding:7px 21px;gap:20px;
+   background:linear-gradient(110deg,#ffdfa0,#fff3d4 27%,#fff5dc 70%,#ffe4ab)!important;
+   border-radius:15px;color:#10243a;border:2px solid #ffc45f!important;
+   box-shadow:inset 0 0 0 3px #fff6d8,inset 0 0 0 4px #a36a313f,0 5px 16px #04182bb3!important;
+   animation:none;pointer-events:none
+ }
+ .guideStep{min-width:104px;text-align:center;font:800 12px system-ui;letter-spacing:1.3px;text-transform:uppercase;color:#754216}
+ .guideStep div{display:flex;gap:4px;margin-top:8px}
+ .guideStep i{height:5px;border-radius:4px;flex:1;background:#81460d30}
+ .guideStep i.past{background:#167363}
+ .guideStep i.current{background:#b24c13}
+ .guideCopy{flex:1;padding-left:20px;border-left:1px solid #9a591951;font:550 clamp(14px,1.14vw,17px)/1.32 system-ui}
+ .guideCopy b{display:block;font:700 clamp(20px,1.65vw,24px)/1.18 var(--serif);margin-bottom:2px}
+ .guideCopy strong{color:#8e3617}
+ .guideMark{display:flex;gap:4px;align-items:center;font:800 17px system-ui;color:#12304a}
+ .guideMark span{display:grid;place-items:center;width:28px;height:33px;border:1px dashed #ac7b44;border-radius:7px}
+ .guideMark span.filled{background:linear-gradient(#205273,#102b47);color:#fff1c8;border:1px solid #0b223b;box-shadow:0 2px 0 #af7841}
+ .guideMark svg{width:39px;height:39px;color:#136659}
+ .desktopGuide[data-phase="5"]{background:linear-gradient(110deg,#ffedc4,#e3ffe9)!important}
+ body:has(.desktopGuide) :is(#gameGrid.grid-alert,#reservoir.tut-alert,#inlineSubmitBtn.tut-alert){
+  animation:none;outline:2px solid #ffdb82;outline-offset:3px;box-shadow:0 0 17px #f7bd5480
+ }
+ body:has(.desktopGuide) .airTile.rain span{outline:2px solid #ffe39a;box-shadow:0 0 10px #ffbd51}
+ body:has(.desktopGuide) #inlineSubmitBtn.tut-alert{background:#ffdf91!important;color:#112e44!important}
+ @media(max-width:980px){
+  .tutorial-bar.desktopGuide{gap:12px;padding:6px 15px}
+  .guideCopy{padding-left:12px}
+  .guideMark span{width:22px;height:27px;font-size:14px}
+ }
+}
 </style></head>
 <body><div id="valley" aria-hidden="true"></div><div id="beforeSeason" aria-hidden="true"></div>
 <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -2395,7 +2432,7 @@ body:has(.splash) #startLanguage{display:block}
                 // Save migration belongs to the game that understands the new schema.
                 // Never reset game data in response to a server version change.
                 const key = 'rw_release_schema_' + CAREER_SCHEMA;
-                const previous = localStorage.getItem(key) || '20261219072838';
+                const previous = localStorage.getItem(key) || '20261219084349';
                 if (previous === build || refreshed === build) {
                     localStorage.setItem(key, build);
                     return;
@@ -2489,6 +2526,10 @@ body:has(.splash) #startLanguage{display:block}
             msgInvalidWord: "\"{0}\" is not a valid word!",
             msgNoPlacement: "No room! Try a shorter word",
             msgInvalidSave: "Invalid save file",
+            msgSaveTooNew: "This save file comes from a newer version of the game.",
+            msgNewerData: "Your progress was saved by a newer version of the game. Reload the page to continue it.",
+            msgSaveReset: "The game was updated and your unfinished game couldn't be carried over, so a new one has started. Your career stats are safe.",
+            msgCareerReset: "The game was updated and your old career stats couldn't be carried over, so they've been reset. Sometimes a fresh start is what you need!",
             msgSaveReadFail: "Failed to read save file",
             msgSaveExported: "Save exported!",
             msgGameRestored: "Game restored",
@@ -2744,7 +2785,7 @@ body:has(.splash) #startLanguage{display:block}
             { id: 3, name: 'spell',     type: 'tooltip', target: '#reservoir', arrow: 'left',
               title: t('tutSpellTitle'),
               text: t('tutSpellText'),
-              trigger: () => gameState.inputSlots.filter(function(s){return s !== null;}).length >= 2 },
+              trigger: () => tutorialWordReady() },
             { id: 4, name: 'submit',    type: 'tooltip', target: '#inlineSubmitBtn', arrow: 'left',
               title: t('tutSubmitTitle'),
               text: t('tutSubmitText'),
@@ -3164,8 +3205,7 @@ body:has(.splash) #startLanguage{display:block}
                 };
                 _tutLetterIdx++;
                 gameState.fallingLetters.push(fl);
-                // Still consume the event queue so the RNG stays in sync
-                seasonEventIndex++;
+                // Don't consume the season queue: the season clock is frozen during the tutorial
                 return;
             }
             // Tutorial done spawning forced letters — stop spawning until tutorial ends
@@ -3353,20 +3393,33 @@ body:has(.splash) #startLanguage{display:block}
                 return;
             }
 
+            const guide = document.getElementById('tutTooltipEl');
+            if (guide?.classList.contains('desktopGuide')) {
+                guideDesktop(guide);
+                return;
+            }
             const hasLettersOnGrid = gameState.fallingLetters.length > 0 || gameState.floorLetters.size > 0;
             const allInReservoir = reservoirCount() >= 5 && !hasLettersOnGrid;
-            const spelled = gameState.inputSlots.filter(function(s){return s !== null;}).length >= 4;
+            const wordReady = tutorialWordReady();
             const placed = gameState.tutorial._wordPlaced;
+
+            // Keep the coach bar on "Spell a word" until the letters form a valid word,
+            // and go back to it if the player removes letters (backspace, ×, tapping a slot).
+            const tutStep = gameState.tutorial.step;
+            if (!placed && (tutStep === 3 || tutStep === 4) && tutStep !== (wordReady ? 4 : 3)) {
+                gameState.tutorial.step = wordReady ? 4 : 3;
+                renderTutorialTooltip();
+            }
 
             // Phase 1: grid blinks while ANY letters are still on the grid
             gridEl.classList.toggle('grid-alert', hasLettersOnGrid && !placed);
 
-            // Phase 2: reservoir blinks only when all 5 are in reservoir AND none on grid, until 4+ selected
-            const resBlink = allInReservoir && !spelled && !placed;
+            // Phase 2: reservoir blinks once all 5 are in the reservoir AND none on grid, until a valid word is spelled
+            const resBlink = allInReservoir && !wordReady && !placed;
             if (resEl) resEl.classList.toggle('tut-alert', resBlink);
 
-            // Phase 3: submit blinks once 4+ selected, until word placed
-            const subBlink = spelled && !placed;
+            // Phase 3: submit blinks while the letters form a valid word, until word placed
+            const subBlink = wordReady && !placed;
             if (subEl) subEl.classList.toggle('tut-alert', subBlink);
 
             // Mobile auto-scroll: only on narrow viewports, once per phase
@@ -3633,7 +3686,7 @@ body:has(.splash) #startLanguage{display:block}
         // Render reservoir
         function renderReservoir() {
             const rack=document.getElementById('reservoir');
-            const stamp=JSON.stringify([gameState.reservoir,gameState.hintedPositions,gameState.hintTargetWord,gameState.inputSlots]);
+            const stamp=JSON.stringify([gameState.reservoir,gameState.reservoirReserved,gameState.hintedPositions,gameState.hintTargetWord,gameState.inputSlots]);
             if(_reservoirEl && rack.dataset.stamp===stamp){updateTutorialBlinks();return;}
             rack.dataset.stamp=stamp;
             if (!_reservoirEl) {
@@ -3801,8 +3854,8 @@ body:has(.splash) #startLanguage{display:block}
             }
 
             // Remove from reservoir (null gap, no shift) and mark reserved
+            reservoirMarkReserved(index); // reserve first so the trim keeps this slot
             reservoirRemove(index);
-            reservoirMarkReserved(index);
 
             renderReservoir();
             renderWordInput();
@@ -4210,9 +4263,9 @@ body:has(.splash) #startLanguage{display:block}
                     if (resIdx === -1) continue; // letter not in reservoir, try next position
 
                     // Place the letter and mark reservoir slot as reserved
+                    reservoirMarkReserved(resIdx); // reserve first so the trim keeps this slot
                     var letter = reservoirRemove(resIdx);
                     gameState.inputSlots[cluePos] = { letter: letter, source: 'clue', reservoirIndex: resIdx };
-                    reservoirMarkReserved(resIdx);
                     gameState.hintRevealed[cluePos] = true;
                     placed = true;
 
@@ -4412,8 +4465,8 @@ body:has(.splash) #startLanguage{display:block}
                     }
                 }
                 if (idx !== -1) {
+                    reservoirMarkReserved(idx); // reserve first so the trim keeps this slot
                     var letter = reservoirRemove(idx);
-                    reservoirMarkReserved(idx);
                     gameState.inputSlots.push({ letter: letter, source: 'user', reservoirIndex: idx });
                 }
             }
@@ -4911,7 +4964,7 @@ body:has(.splash) #startLanguage{display:block}
         }
 
         var _msgTimer = null;
-        function showMessage(text, type) {
+        function showMessage(text, type, duration) {
             const messageEl = document.getElementById('message');
             if (_msgTimer) clearTimeout(_msgTimer);
             messageEl.textContent = text;
@@ -4922,7 +4975,7 @@ body:has(.splash) #startLanguage{display:block}
                 _msgTimer = setTimeout(function() {
                     messageEl.textContent = '';
                 }, 350);
-            }, 3000);
+            }, duration || 3000);
         }
 
         // Coverage overlay — fade in/out on new peak record
@@ -5671,6 +5724,39 @@ body:has(.splash) #startLanguage{display:block}
             }
         }
 
+        const desktopTutorial = matchMedia('(min-width:751px) and (hover:hover) and (pointer:fine)');
+        const desktopWords = ["WORDS", "SWORD"];
+        const desktopTips = [["Step", "Catch your first letter", "Click the <strong>falling letter</strong> to collect it."], ["Step", "Collect all five letters", "Keep clicking the letters as they fall."], ["Step", "Spell a word", "Click the letters in your reservoir to spell <strong>WORDS</strong> or <strong>SWORD</strong>."], ["Step", "Build your shelter", "Click <strong>↵</strong> to turn your word into bricks."], ["Step", "You built a shelter!", "Your bricks protect the cat from falling letters."], "Click <strong>×</strong> to clear your word, then try <strong>WORDS</strong> or <strong>SWORD</strong>."];
+        function guideDesktop(bar) {
+            const count = Math.min(5, gameState.reservoir.filter(Boolean).length + gameState.inputSlots.filter(Boolean).length);
+            const typed = gameState.inputSlots.filter(Boolean).map(slot=>slot.letter).join('');
+            const placed = gameState.tutorial._wordPlaced;
+            const key = [count,typed,placed].join('/');
+            if (bar.dataset.state === key) return;
+            bar.dataset.state = key;
+            const partial = desktopWords.some(word=>word.startsWith(typed) && word!==typed);
+            const valid = typed.length>=3 && validateWord(typed);
+            const phase = placed ? 5 : count<5 ? (count ? 2 : 1) : valid ? 4 : 3;
+            const changed = bar.dataset.phase !== String(phase);
+            bar.dataset.phase = phase;
+            const [label,title,detail] = desktopTips[phase-1];
+            const steps = Array.from({length:5},(_,i)=>'<i class="'+(i+1<phase?'past':i+1===phase?'current':'')+'"></i>').join('');
+            const copy = phase===3 && typed && !partial && !valid ? desktopTips[5] : detail;
+            const mark = phase===5 ? '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M16 2L28 7V14Q28 24 16 30Q4 24 4 14V7Z"/><path d="M10 15L15 20L23 11"/></svg>' :
+              phase===4 ? '<span class="filled">↵</span>' :
+              TUTORIAL_LETTERS.map((ch,i)=>{
+                const letter=phase<3?(i<count?ch:''):(typed[i]||'');
+                return '<span class="'+(letter?'filled':'')+'">'+letter+'</span>';
+              }).join('');
+            bar.innerHTML='<div class="guideStep">'+label+' '+phase+' / 5<div>'+steps+'</div></div>'+
+              '<div class="guideCopy"><b>'+title+'</b>'+copy+'</div><div class="guideMark" aria-hidden="true">'+mark+'</div>';
+            if(changed && !simple && !quietMotion.matches)bar.querySelector('.guideCopy').animate(
+              [{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:210});
+            document.getElementById('gameGrid').classList.toggle('grid-alert',phase<3||phase===5);
+            document.getElementById('reservoir').classList.toggle('tut-alert',phase===3);
+            document.getElementById('inlineSubmitBtn').classList.toggle('tut-alert',phase===4);
+        }
+
         function renderTutorialTooltip() {
             // Remove old tooltip + highlight, keep skip button
             const old = document.getElementById('tutTooltipEl');
@@ -5691,6 +5777,14 @@ body:has(.splash) #startLanguage{display:block}
             const bar = document.createElement('div');
             bar.id = 'tutTooltipEl';
             bar.className = 'tutorial-bar';
+            if (desktopTutorial.matches) {
+                bar.classList.add('desktopGuide');
+                bar.setAttribute('role','status');
+                bar.setAttribute('aria-atomic','true');
+                document.querySelector('.game-area').before(bar);
+                guideDesktop(bar);
+                return;
+            }
             bar.innerHTML = `<span class="tut-step-num">${step.id}</span>` +
                 `<span class="tut-bar-text"><strong>${step.title}</strong> ${step.text}</span>`;
             document.body.appendChild(bar);
@@ -5701,10 +5795,28 @@ body:has(.splash) #startLanguage{display:block}
             bar.style.webkitAnimation = '';
         }
 
+        // True when the letters in the word box form a valid word (3+ letters)
+        function tutorialWordReady() {
+            const word = gameState.inputSlots.filter(Boolean).map(slot=>slot.letter).join('');
+            return word.length >= 3 && validateWord(word);
+        }
+
         function checkTutorialTrigger() {
             if (!gameState.tutorial.enabled) return;
             const step = TUTORIAL_STEPS[gameState.tutorial.step];
             if (!step || !step.trigger) return;
+            if (gameState.tutorial._wordPlaced && step.id<=4) {
+                gameState.tutorial.step=4;
+                advanceTutorial();
+                return;
+            }
+            if (desktopTutorial.matches && step.id<=3) {
+                if (step.id===2 && gameState.reservoir.filter(Boolean).length + gameState.inputSlots.filter(Boolean).length>=5) {advanceTutorial();return}
+                if (step.id===3) {
+                    if (tutorialWordReady()) advanceTutorial();
+                    return;
+                }
+            }
             if (step.trigger()) {
                 advanceTutorial();
             }
@@ -5738,6 +5850,7 @@ body:has(.splash) #startLanguage{display:block}
 
         function completeTutorial() {
             clearTutorialDOM();
+            catMoveIndex = 0; // cat moves consumed during the tutorial; the season starts now
             gameState.tutorial.enabled = false;
             gameState.tutorial.step = -1;
             updateTutorialBlinks();
@@ -5847,39 +5960,44 @@ body:has(.splash) #startLanguage{display:block}
                     }
 
                     redraw=true;
-                    // Advance pre-rolled event pointer
-                    seasonEventIndex++;
+                    // The tutorial plays outside season time: freeze the day, weather cycle
+                    // and event queue so unattended letters can't run the season out
+                    // before all five tutorial letters have fallen.
+                    if (!gameState.tutorial.enabled) {
+                        // Advance pre-rolled event pointer
+                        seasonEventIndex++;
 
-                    // Advance day (1 tick = 1 day)
-                    gameState.lifeDays++;
-                    if (gameState.lifeDays > gameState.maxLifeDays) {
-                        gameState.maxLifeDays = gameState.lifeDays;
-                    }
-                    if (gameState.seasonDay >= SEASON_LENGTH) {
-                        // Season complete — enter transition (no auto-advance)
-                        gameState.treats += TREAT_SEASON_COMPLETE;
-                        showBanner(t('bannerSeasonComplete', TREAT_SEASON_COMPLETE));
-                        gameState.seasonTransition = true;
-                        setCatMood('🥳', Infinity, 'season');
-                        updateAchievements();
-                        showNextSeasonPrompt();
-                        autoSave();
-                    } else {
-                        gameState.seasonDay++;
-                    }
-                    // Advance storm/calm cycle
-                    gameState.weatherCycleTick++;
-                    const season = getSeasonInfo();
-                    const cycleDuration = season.stormTicks + season.calmTicks;
-                    if (gameState.weatherCycleTick >= cycleDuration) {
-                        gameState.weatherCycleTick = 0;
-                    }
-                    const wasStorming = gameState.isStorming;
-                    gameState.isStorming = gameState.weatherCycleTick < season.stormTicks;
+                        // Advance day (1 tick = 1 day)
+                        gameState.lifeDays++;
+                        if (gameState.lifeDays > gameState.maxLifeDays) {
+                            gameState.maxLifeDays = gameState.lifeDays;
+                        }
+                        if (gameState.seasonDay >= SEASON_LENGTH) {
+                            // Season complete — enter transition (no auto-advance)
+                            gameState.treats += TREAT_SEASON_COMPLETE;
+                            showBanner(t('bannerSeasonComplete', TREAT_SEASON_COMPLETE));
+                            gameState.seasonTransition = true;
+                            setCatMood('🥳', Infinity, 'season');
+                            updateAchievements();
+                            showNextSeasonPrompt();
+                            autoSave();
+                        } else {
+                            gameState.seasonDay++;
+                        }
+                        // Advance storm/calm cycle
+                        gameState.weatherCycleTick++;
+                        const season = getSeasonInfo();
+                        const cycleDuration = season.stormTicks + season.calmTicks;
+                        if (gameState.weatherCycleTick >= cycleDuration) {
+                            gameState.weatherCycleTick = 0;
+                        }
+                        const wasStorming = gameState.isStorming;
+                        gameState.isStorming = gameState.weatherCycleTick < season.stormTicks;
 
-                    // (sleeping mood removed)
+                        // (sleeping mood removed)
 
-                    updateWeatherForecast();
+                        updateWeatherForecast();
+                    }
 
                     gameState.letterDescentTimer = 0;
                 }
@@ -5903,12 +6021,89 @@ body:has(.splash) #startLanguage{display:block}
         const SAVE_KEY = 'raining-words-save';
         const CAREER_KEY = 'raining-words-career';
 
-        function loadCareer() {
+        // ----------------------------------------------------------------
+        //  SAVE FORMATS
+        //  version.json only refreshes the page; it never touches saved data.
+        //  Saved data carries its own format number, checked when it's loaded:
+        //    in-progress game (SAVE_KEY, exported files) -> "version" = SAVE_SCHEMA
+        //    career stats (CAREER_KEY)                   -> "schema"  = CAREER_SCHEMA (top of script)
+        //  When you change what one of them stores, bump its number and add a
+        //  step to its *_MIGRATIONS table that upgrades data from the previous
+        //  number (e.g. fills new fields with defaults). Data with no upgrade
+        //  path is dropped with a notice; data from a newer page is left alone.
+        // ----------------------------------------------------------------
+        const SAVE_SCHEMA = 1;
+        const SAVE_MIGRATIONS = {
+            // 1: save => { /* upgrade a version-1 save to version 2 */ return save; },
+        };
+        const CAREER_LEGACY_SCHEMA = 2; // careers stored before stamping began are schema 2
+        const CAREER_MIGRATIONS = {
+            // 2: career => { /* upgrade a schema-2 career to schema 3 */ return career; },
+        };
+
+        // Bring stored data up to the current format.
+        // Returns { status: 'ok' | 'newer' | 'unreadable', data }.
+        function upgradeStored(data, field, current, migrations, legacy) {
+            if (!data || typeof data !== 'object') return { status: 'unreadable' };
+            let from = data[field] == null ? legacy : data[field];
+            if (!Number.isInteger(from) || from < 1) return { status: 'unreadable' };
+            if (from > current) return { status: 'newer' };
             try {
-                const raw = localStorage.getItem(CAREER_KEY);
-                if (raw) return JSON.parse(raw);
-            } catch (e) { console.error('Career load error:', e); }
+                for (; from < current; from++) {
+                    if (!migrations[from]) return { status: 'unreadable' };
+                    data = migrations[from](data);
+                    data[field] = from + 1;
+                }
+            } catch (e) {
+                console.warn('Save upgrade failed:', e);
+                return { status: 'unreadable' };
+            }
+            data[field] = current;
+            return { status: 'ok', data: data };
+        }
+
+        // Set when stored data was written by a newer page: this page must not overwrite it.
+        let _careerFromNewerPage = false;
+        let _saveFromNewerPage = false;
+        // Notices (i18n keys) to show once the game has started
+        const _storageNotices = [];
+        function noteStorage(key) {
+            if (!_storageNotices.includes(key)) _storageNotices.push(key);
+        }
+        function showStorageNotices() {
+            if (!_storageNotices.length) return;
+            const text = _storageNotices.map(function(k) { return t(k); }).join(' ');
+            _storageNotices.length = 0;
+            showMessage(text, 'info', 9000);
+        }
+
+        function loadCareer() {
+            let raw = null;
+            try { raw = localStorage.getItem(CAREER_KEY); } catch (e) { return null; }
+            if (!raw) return null;
+            let parsed = null;
+            try { parsed = JSON.parse(raw); } catch (e) { console.error('Career load error:', e); }
+            const result = upgradeStored(parsed, 'schema', CAREER_SCHEMA, CAREER_MIGRATIONS, CAREER_LEGACY_SCHEMA);
+            if (result.status === 'ok') return result.data;
+            if (result.status === 'newer') {
+                _careerFromNewerPage = true;
+                noteStorage('msgNewerData');
+                return null;
+            }
+            // Can't be read or upgraded: start a fresh career
+            console.warn('Career data could not be read; starting fresh');
+            try { localStorage.removeItem(CAREER_KEY); } catch (e) {}
+            noteStorage('msgCareerReset');
             return null;
+        }
+
+        // The only place the career is written: stamps the format number
+        function writeCareer(career) {
+            if (_careerFromNewerPage) return; // never overwrite a newer page's career
+            career.schema = CAREER_SCHEMA;
+            try {
+                localStorage.setItem(CAREER_KEY, JSON.stringify(career));
+            } catch (e) { console.error('Career save error:', e); }
         }
 
         function saveCareer() {
@@ -5949,9 +6144,7 @@ body:has(.splash) #startLanguage{display:block}
             for (const vl of allVLens) {
                 career.verticalWordsByLength[vl] = Math.max(prevVWords[vl] || 0, curVWords[vl] || 0);
             }
-            try {
-                localStorage.setItem(CAREER_KEY, JSON.stringify(career));
-            } catch (e) { console.error('Career save error:', e); }
+            writeCareer(career);
         }
 
         function buildSaveData() {
@@ -5970,7 +6163,7 @@ body:has(.splash) #startLanguage{display:block}
             const floorData = [...gameState.floorLetters.entries()];
 
             return {
-                version: 1,
+                version: SAVE_SCHEMA,
                 savedAt: new Date().toISOString(),
                 gameSeed: gameState.gameSeed,
                 rngState: gameRng._seed,
@@ -6126,9 +6319,10 @@ body:has(.splash) #startLanguage{display:block}
             gameState.isDelayed = false;
 
             // Merge imported career with local career (take best of both)
-            if (data.career) {
+            const savedCareer = data.career ? upgradeStored(data.career, 'schema', CAREER_SCHEMA, CAREER_MIGRATIONS, CAREER_LEGACY_SCHEMA) : null;
+            if (savedCareer && savedCareer.status === 'ok') {
                 const local = loadCareer() || {};
-                const imported = data.career;
+                const imported = savedCareer.data;
                 const merged = {
                     treats: Math.max(local.treats || 0, imported.treats || 0, gameState.treats),
                     maxLifeDays: Math.max(local.maxLifeDays || 0, imported.maxLifeDays || 0, gameState.maxLifeDays),
@@ -6164,7 +6358,7 @@ body:has(.splash) #startLanguage{display:block}
                 for (const vl of allVL) {
                     merged.verticalWordsByLength[vl] = Math.max(lvw[vl] || 0, ivw[vl] || 0, cvw[vl] || 0);
                 }
-                try { localStorage.setItem(CAREER_KEY, JSON.stringify(merged)); } catch(e) {}
+                writeCareer(merged);
                 // Apply merged career to current state
                 gameState.wordsPlacedByLength = merged.wordsPlacedByLength;
                 gameState.verticalWordsByLength = merged.verticalWordsByLength;
@@ -6229,6 +6423,7 @@ body:has(.splash) #startLanguage{display:block}
         function autoSave() {
             try {
                 saveCareer();
+                if (_saveFromNewerPage) return; // never overwrite a newer page's saved game
                 const data = buildSaveData();
                 localStorage.setItem(SAVE_KEY, JSON.stringify(data));
             } catch (e) {
@@ -6241,9 +6436,19 @@ body:has(.splash) #startLanguage{display:block}
             try {
                 const raw = localStorage.getItem(SAVE_KEY);
                 if (!raw) return false;
-                const data = JSON.parse(raw);
-                if (!data || !data.version) return false;
-                restoreFromSave(data);
+                const result = upgradeStored(JSON.parse(raw), 'version', SAVE_SCHEMA, SAVE_MIGRATIONS, null);
+                if (result.status === 'newer') {
+                    _saveFromNewerPage = true;
+                    noteStorage('msgNewerData');
+                    return false;
+                }
+                if (result.status !== 'ok') {
+                    console.warn('Saved game could not be read; starting a new game');
+                    clearAutoSave();
+                    noteStorage('msgSaveReset');
+                    return false;
+                }
+                restoreFromSave(result.data);
                 return true;
             } catch (e) {
                 console.warn('Auto-load failed:', e);
@@ -6278,12 +6483,17 @@ body:has(.splash) #startLanguage{display:block}
             const reader = new FileReader();
             reader.onload = function(e) {
                 try {
-                    const data = JSON.parse(e.target.result);
-                    if (!data || !data.version) {
+                    const result = upgradeStored(JSON.parse(e.target.result), 'version', SAVE_SCHEMA, SAVE_MIGRATIONS, null);
+                    if (result.status === 'newer') {
+                        showMessage(t('msgSaveTooNew'), 'error', 6000);
+                        return;
+                    }
+                    if (result.status !== 'ok') {
                         showMessage(t('msgInvalidSave'), 'error');
                         return;
                     }
-                    restoreFromSave(data);
+                    restoreFromSave(result.data);
+                    _saveFromNewerPage = false; // the player chose to replace it
                     autoSave(); // persist the imported state
                     showMessage(t('msgSaveImported'), 'success');
                 } catch (err) {
@@ -6497,7 +6707,7 @@ body:has(.splash) #startLanguage{display:block}
         });
         document.getElementById('nukeBtn').addEventListener('click', () => {
             if (confirm(t('confirmNuke'))) {
-                for (const key of [SAVE_KEY, CAREER_KEY, TUTORIAL_KEY, 'rw_build_version', 'rw_career_schema',
+                for (const key of [SAVE_KEY, CAREER_KEY, TUTORIAL_KEY, 'rw_release_schema_' + CAREER_SCHEMA, 'rw_build_version', 'rw_career_schema',
                     'rw_menuCollapsed', 'rw_weatherCollapsed', 'rw_achCollapsed', 'rw_unlockCollapsed',
                     'rw_whispers_audio_v1', 'rw_stormlight_light']) localStorage.removeItem(key);
                 location.reload(true);
@@ -6514,12 +6724,12 @@ body:has(.splash) #startLanguage{display:block}
             localStorage.removeItem(TUTORIAL_KEY);
             gameState.weatherIntroShown = { hail: 0, lightning: 0 };
             // Clear tutorialDone from career so initGame won't restore the flag
-            try {
-                var c = JSON.parse(localStorage.getItem(CAREER_KEY) || '{}');
+            var c = loadCareer();
+            if (c) {
                 delete c.tutorialDone;
                 c.weatherIntroShown = { hail: 0, lightning: 0 };
-                localStorage.setItem(CAREER_KEY, JSON.stringify(c));
-            } catch(e) {}
+                writeCareer(c);
+            }
             clearAutoSave();
             gameState.gameSeed = '';
             initGame();
@@ -6803,11 +7013,13 @@ body:has(.splash) #startLanguage{display:block}
                     clearAutoSave();
                     initGame();
                     _gameReady = true;
+                    showStorageNotices();
                     return;
                 }
 
                 if (!autoLoad()) initGame();
                 _gameReady = true;
+                showStorageNotices();
             }); // end _versionCheckDone.then
         });
     </script>
