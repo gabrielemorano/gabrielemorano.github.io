@@ -1,6 +1,6 @@
 // LULLABYSS: keeps the game's files on the phone, so it plays without the internet after the first visit.
 // Online, the newest page is always taken (network first); offline, the kept copy. A new page has a new VERSION.
-const VERSION = 'lullabyss-7688f77c4db2';
+const VERSION = 'lullabyss-58775cafe211';
 const KEEP = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'favicon-32.png'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((c) => c.addAll(KEEP)).then(() => self.skipWaiting()));
