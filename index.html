@@ -62,44 +62,57 @@
         {
           "@type": "SoftwareApplication",
           "name": "Maptero",
-          "url": "https://maptero.com/",
-          "description": "A voice-first AI task manager",
-          "applicationCategory": "WebApplication"
-        },
-        {
-          "@type": "SoftwareApplication",
-          "name": "Immutable Ratings",
-          "url": "https://www.ratings.wtf/",
-          "description": "A platform for recording public ratings on a blockchain",
-          "applicationCategory": "WebApplication"
+          "description": "An AI-powered work method to stay on top of every task, request and deadline",
+          "applicationCategory": "BusinessApplication",
+          "url": "https://maptero.com/"
         },
         {
           "@type": "SoftwareApplication",
           "name": "Memo.Link",
-          "url": "https://memo.link/",
-          "description": "A free link shortener for custom domains",
-          "applicationCategory": "WebApplication"
+          "description": "Create memorable links in your own words: easy to say, type or scan, and privacy-friendly",
+          "applicationCategory": "BusinessApplication",
+          "url": "https://memo.link/"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Teamterlock",
+          "description": "Plan field assignments and coordinate schedules across your team.",
+          "applicationCategory": "BusinessApplication",
+          "url": "https://teamterlock.vercel.app/"
         },
         {
           "@type": "SoftwareApplication",
           "name": "Truel",
-          "url": "https://truel.app/",
-          "description": "A fast-paced multiplayer mind game",
-          "applicationCategory": "GameApplication"
+          "description": "A fast-paced game of strategy, trust and betrayal.",
+          "applicationCategory": "GameApplication",
+          "url": "https://truel.app/"
         },
         {
           "@type": "SoftwareApplication",
-          "name": "Ethernal Journal",
-          "url": "https://morano.it/ethernal-journal",
-          "description": "A permanent journal on Ethereum",
-          "applicationCategory": "WebApplication"
+          "name": "Lullabyss",
+          "description": "A horror adventure in the dark waters of the abyss",
+          "applicationCategory": "GameApplication"
         },
         {
           "@type": "SoftwareApplication",
           "name": "Raining Words",
-          "url": "https://morano.it/raining-words",
-          "description": "A word game where spelling saves the cat",
-          "applicationCategory": "GameApplication"
+          "description": "Spell words from falling letters to shelter your kitten",
+          "applicationCategory": "GameApplication",
+          "url": "https://morano.it/raining-words"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Immutable Ratings",
+          "description": "Rate posts, profiles and web pages on a public blockchain.",
+          "applicationCategory": "WebApplication",
+          "url": "https://www.ratings.wtf/"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Ethernal Journal",
+          "description": "Write journal entries that stay on Ethereum permanently.",
+          "applicationCategory": "WebApplication",
+          "url": "https://morano.it/ethernal-journal"
         },
         {
           "@type": "Book",
@@ -213,12 +226,12 @@ h2{font-size:clamp(48px,5vw,78px);line-height:1.03;letter-spacing:-.043em}
 .section-title{align-items:baseline;margin-bottom:44px}
 .row{display:grid;grid-template-columns:clamp(128px,12vw,166px) 25% 1fr 30px;align-items:center;gap:8px;min-height:110px;border-top:1px solid #cccac2;transition:color .25s}
 .row:last-child{border-bottom:1px solid #cccac2}
-.row:hover,.row:focus-visible{color:var(--red)}
+a.row:hover,a.row:focus-visible{color:var(--red)}
 .tile{justify-self:center;width:76px;height:58px;display:block;border-radius:3px;transition:transform .3s}
 .tile.project-logo{object-fit:contain;height:52px;border-radius:0}
 .tile.wordmark{width:100%;height:64px}
-.tile.project-logo[src*="tabby"]{height:auto;max-height:72px}
-.row:hover .tile{transform:scale(1.05)}
+
+a.row:hover .tile{transform:scale(1.05)}
 h3{font-size:clamp(25px,2.4vw,36px);line-height:1.14;letter-spacing:-.04em}
 .row p{color:var(--muted);font-size:16px;letter-spacing:-.01em;max-width:95%}
 .row .arrow{justify-self:end;width:24px;height:24px}
@@ -296,6 +309,22 @@ footer{flex-direction:column-reverse;align-items:flex-start;gap:16px;padding-blo
 @media(max-width:370px){nav{gap:14px;font-size:13px}.caption{font-size:9px}.row{gap:4px 10px}.more{gap:10px;font-size:13px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.project-group + .project-group{margin-top:clamp(36px,4vw,60px)}
+.project-group .caption{margin-bottom:18px;font-size:13px;letter-spacing:.13em}
+.row h4{margin:0;font:400 clamp(25px,2.4vw,36px)/1.14 var(--serif);letter-spacing:-.04em}
+.tile.game-icon{height:68px}
+.tile.team{height:66px}
+.soon{color:var(--red);font-size:13px;font-weight:500;white-space:nowrap;justify-self:end}
+@media(min-width:761px){.upcoming{grid-template-columns:clamp(128px,12vw,166px) 25% 1fr auto}}
+@media(min-width:761px) and (max-width:1000px){.upcoming{grid-template-columns:106px 30% 1fr auto}.tile.game-icon,.tile.team{height:56px}}
+@media(max-width:760px){
+.project-group .caption{font-size:11px;margin-bottom:12px}
+.upcoming .soon{grid-column:2/4;justify-self:start;margin-top:3px}
+.upcoming .tile{grid-row:1/4}
+.upcoming p{grid-column:2/4}
+.tile.game-icon,.tile.team{height:53px}
+.row h4{font-size:clamp(21px,6vw,27px)}
+}
 </style>
 </head>
 <body id="profile">
@@ -335,32 +364,39 @@ footer{flex-direction:column-reverse;align-items:flex-start;gap:16px;padding-blo
 <section class="projects" id="projects" aria-labelledby="projects-title">
 <div class="wrap">
 <div class="section-title"><h2 id="projects-title">Selected projects</h2></div>
-<div id="list">
-<a href="https://maptero.com/" class="row">
+<section class="project-group" aria-labelledby="productivity">
+<h3 class="caption" id="productivity">Productivity SaaS</h3>
+<a class="row" href="https://maptero.com/">
 <img loading="lazy" decoding="async" class="tile project-logo" src="logos/maptero-logo.svg" alt="" width="76" height="58">
-<h3>Maptero</h3><p>A voice-first AI task manager</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
-</a>
-<a href="https://www.ratings.wtf/" class="row">
-<img loading="lazy" decoding="async" class="tile project-logo" src="logos/immutable-ratings.svg" alt="" width="76" height="58">
-<h3>Immutable Ratings</h3><p>A platform for recording public ratings on a blockchain</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
-</a>
-<a href="https://memo.link/" class="row">
+<h4>Maptero</h4><p>An AI-powered work method to stay on top of every task, request and deadline</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+<a class="row" href="https://memo.link/">
 <img loading="lazy" decoding="async" class="tile project-logo" src="logos/memolink-mark.svg" alt="" width="76" height="58">
-<h3>Memo.Link</h3><p>A free link shortener for custom domains</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
-</a>
-<a href="https://truel.app/" class="row">
+<h4>Memo.Link</h4><p>Create memorable links in your own words: easy to say, type or scan, and privacy-friendly</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+<a class="row" href="https://teamterlock.vercel.app/">
+<img loading="lazy" decoding="async" class="tile project-logo team" src="logos/teamterlock_logo_blue.svg" alt="" width="76" height="58">
+<h4>Teamterlock</h4><p>Plan field assignments and coordinate schedules across your team.</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+</section>
+<section class="project-group" aria-labelledby="games">
+<h3 class="caption" id="games">Games</h3>
+<a class="row" href="https://truel.app/">
 <img loading="lazy" decoding="async" class="tile project-logo wordmark" src="logos/truel-web.webp" alt="" width="76" height="58">
-<h3>Truel</h3><p>A fast-paced multiplayer mind game</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
-</a>
-<a href="https://morano.it/ethernal-journal" class="row">
+<h4>Truel</h4><p>A fast-paced game of strategy, trust and betrayal.</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+<article class="row upcoming" data-launch-url="https://morano.it/Lullabyss">
+<img loading="lazy" decoding="async" class="tile project-logo game-icon" src="logos/lullabyss-emblem.webp" alt="" width="76" height="58">
+<h4>Lullabyss</h4><p>A horror adventure in the dark waters of the abyss</p><span class="soon">Coming soon</span></article>
+<a class="row" href="https://morano.it/raining-words">
+<img loading="lazy" decoding="async" class="tile project-logo game-icon" src="logos/raining-words-tabby.webp" alt="" width="76" height="58">
+<h4>Raining Words</h4><p>Spell words from falling letters to shelter your kitten</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+</section>
+<section class="project-group" aria-labelledby="blockchain">
+<h3 class="caption" id="blockchain">Blockchain</h3>
+<a class="row" href="https://www.ratings.wtf/">
+<img loading="lazy" decoding="async" class="tile project-logo" src="logos/immutable-ratings.svg" alt="" width="76" height="58">
+<h4>Immutable Ratings</h4><p>Rate posts, profiles and web pages on a public blockchain.</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+<a class="row" href="https://morano.it/ethernal-journal">
 <img loading="lazy" decoding="async" class="tile project-logo" src="logos/ethernal-journal.webp" alt="" width="76" height="58">
-<h3>Ethernal Journal</h3><p>A permanent journal on Ethereum</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
-</a>
-<a href="https://morano.it/raining-words" class="row">
-<img loading="lazy" decoding="async" class="tile project-logo" src="logos/raining-words-tabby.webp" alt="" width="76" height="58">
-<h3>Raining Words</h3><p>A word game where spelling saves the cat</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
-</a>
-</div>
+<h4>Ethernal Journal</h4><p>Write journal entries that stay on Ethereum permanently.</p><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+</section>
 </div>
 </section>
 <section class="book" id="book" aria-labelledby="book-title">
