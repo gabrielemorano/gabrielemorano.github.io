@@ -219,7 +219,8 @@ h1 span{color:var(--red)}
 .opening{font-size:clamp(18px,1.8vw,27px);font-weight:500;line-height:1.28;letter-spacing:-.03em;margin:0 0 .45em;text-wrap:balance}
 .lead{font-size:clamp(16px,1.35vw,21px);max-width:26em;letter-spacing:-.025em;line-height:1.46;color:#38424b;text-wrap:balance}
 .portrait{width:84%;position:relative;margin-inline:auto;isolation:isolate}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio: .94;object-fit:cover;filter:saturate(.77)}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio: .94;object-fit:cover;filter:saturate(.69);border-radius:5px;box-shadow:0 2px 5px rgb(23 35 50 / 4%),0 12px 30px -8px rgb(23 35 50 / 13%)}
+.portrait::after{content:"";position:absolute;inset:0;border:1px solid rgb(23 35 50 / 14%);border-radius:5px;pointer-events:none}
 .linework{width:210%;position:absolute;top:-19%;left:-39%;overflow:visible;z-index:-1;pointer-events:none;color:#b27652}
 .projects{border-top:1px solid var(--rule);padding:clamp(68px,6vw,96px) 0 96px;background:#f0efe9}
 h2{font-size:clamp(48px,5vw,78px);line-height:1.03;letter-spacing:-.043em}
