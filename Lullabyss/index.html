@@ -18,14 +18,14 @@
 <meta property="og:title" content="LULLABYSS">
 <meta property="og:description" content="A horror game played by sound. Find the hatch in the dark by your sonar's echo, and keep still when something is listening. Headphones on.">
 <meta property="og:url" content="https://morano.it/Lullabyss/">
-<meta property="og:image" content="https://morano.it/Lullabyss/share-card.jpg">
+<meta property="og:image" content="https://morano.it/Lullabyss/share-card.jpg?v=52e3a4bd">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="LULLABYSS: the name over a dark, rusted corridor with a lamp. You are not the only one listening.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LULLABYSS">
 <meta name="twitter:description" content="A horror game played by sound. Find the hatch in the dark by your sonar's echo, and keep still when something is listening. Headphones on.">
-<meta name="twitter:image" content="https://morano.it/Lullabyss/share-card.jpg">
+<meta name="twitter:image" content="https://morano.it/Lullabyss/share-card.jpg?v=52e3a4bd">
 <title>LULLABYSS</title>
 <style>
   :root { color-scheme: dark; --ink: #cfe9f5; --dim: #6f8a97; --accent: #6edcff; }
@@ -229,6 +229,8 @@
   #quality-alert p { margin: 0; }
   #quality-alert button { pointer-events: auto; min-height: 48px; padding: 8px 14px; background: #5f9ca2; color: #fff; border: 0; border-radius: 0; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; touch-action: manipulation; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
   #home-build .link { display: inline-block; width: auto; }
+  /* the maker's line: after the spacer that takes the free height (.screen::after), so at the bottom of the home page, in the middle */
+  #home-credit { order: 1; flex: none; align-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; margin: -14px 0 -8px; font-size: 12px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
   body.scare #quality-alert { visibility: hidden; }
   :is(#start, #resume, #next, #retry, #ready-next, #ready-go, #finale-go):is(#start, #resume, #next, #retry, #ready-next, #ready-go, #finale-go) { min-height: 68px; font-size: 18px; letter-spacing: 0.26em; background: linear-gradient(180deg, #7fbcc2, #3f767c); }
   :is(#start, #resume, #next, #retry, #ready-next, #ready-go, #finale-go):is(#start, #resume, #next, #retry, #ready-next, #ready-go, #finale-go)::before {
@@ -767,6 +769,8 @@
        Not on the public page: user, 2026-12-20, "from the play (public) page remove the reset cache option altogether and the build date") -->
   <button id="admin-switch" class="link" aria-pressed="true">Admin menus: on</button>
   <p class="small" data-t>Descend asks for motion access and turns on sound. Motion data stays on this phone.</p>
+  <!-- (the maker's line: user, 2026-12-21, "a small bottom centered link ... in a new tab") -->
+  <a id="home-credit" href="https://morano.it" target="_blank" rel="noopener" data-t>Created by Gabriele Morano</a>
   <!-- The language, picked by hand (js/langpick.js). -->
   <button id="lang-btn" aria-label="Language" data-t-label aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lang-code">EN</span></button>
   <div id="lang-sheet" hidden>
@@ -1302,6 +1306,7 @@ const FR = {
   "Quality": "Qualité",
   "Descend asks for motion access and turns on sound. Motion data stays on this phone.": "« Descendre » demande l’accès aux capteurs de mouvement et active le son. Les données de mouvement restent sur ce téléphone.",
   "Language": "Langue",
+  "Created by Gabriele Morano": "Créé par Gabriele Morano",
   "Phone language": "Langue du téléphone",
   "Motion access is needed.": "L’accès aux capteurs de mouvement est nécessaire.",
   "The game turns with your body, so it cannot run without the motion sensors.": "Le jeu tourne avec votre corps : il ne peut donc pas fonctionner sans les capteurs de mouvement.",
@@ -1742,6 +1747,7 @@ const ES = {
   "Quality": "Calidad",
   "Descend asks for motion access and turns on sound. Motion data stays on this phone.": "Descender pide acceso al movimiento y activa el sonido. Los datos de movimiento se quedan en este teléfono.",
   "Language": "Idioma",
+  "Created by Gabriele Morano": "Creado por Gabriele Morano",
   "Phone language": "Idioma del teléfono",
   "Motion access is needed.": "Se necesita acceso al movimiento.",
   "The game turns with your body, so it cannot run without the motion sensors.": "El juego gira con tu cuerpo, así que no puede funcionar sin los sensores de movimiento.",
@@ -2182,6 +2188,7 @@ const IT = {
   "Quality": "Qualità",
   "Descend asks for motion access and turns on sound. Motion data stays on this phone.": "«Scendi» chiede l’accesso ai sensori di movimento e attiva l’audio. I dati di movimento restano su questo telefono.",
   "Language": "Lingua",
+  "Created by Gabriele Morano": "Creato da Gabriele Morano",
   "Phone language": "Lingua del telefono",
   "Motion access is needed.": "Serve l’accesso ai sensori di movimento.",
   "The game turns with your body, so it cannot run without the motion sensors.": "Il gioco ruota insieme al tuo corpo, quindi non può funzionare senza i sensori di movimento.",
@@ -2452,6 +2459,24 @@ function warmOnFirstTouch(doc, getCtx) {
 }
 
 return { CLICK, CLICK_AREAS, isSteel, clickSamples, counted, setupClicks, warmOnFirstTouch };
+})();
+
+const __mod_pageerror = (() => {
+// Which errors the red bar shows (main.js): the game's own only (2026-12-20). A script from elsewhere (an extension, a
+// content blocker, Safari's own) gives "Script error." with no file and line 0, or its own address: not the game's, and
+// nothing a player can do about it. The game's code is inside the page (or, on the admin's page, in its js/ files of the
+// same site), so its errors have a line and an address of this site.
+function ownError(e, href) {
+  if (!(e.lineno > 0)) return false;
+  if (!e.filename) return true; // (Chrome gives a script inside the page no address, but its line)
+  try {
+    return new URL(e.filename).origin === new URL(href).origin;
+  } catch {
+    return false;
+  }
+}
+
+return { ownError };
 })();
 
 const __mod_progress = (() => {
@@ -20675,6 +20700,7 @@ const { PROGRESS_KEY, levelId, readProgress, finished, levelStates, nextLevel, e
 const { t, tn, translateDom } = __mod_i18n;
 const { setupLangPick } = __mod_langpick;
 const { setupClicks, warmOnFirstTouch, counted: clicksCounted } = __mod_click;
+const { ownError } = __mod_pageerror;
 const { Finale, bellSpots } = __mod_finale;
 const { Renderer, drawMap, drawFlash, killPlan, flashLife, catchS } = __mod_render;
 const { setupInput, walkSpeedAt, walkNoise } = __mod_input;
@@ -20704,7 +20730,8 @@ function showError(msg) {
   box.hidden = false;
   box.textContent += msg + '\n';
 }
-addEventListener('error', (e) => showError(`${e.message} (${(e.filename || '').split('/').pop()}:${e.lineno})`));
+// (the game's own errors only: an extension's, or Safari's hidden "Script error.", is not shown. 2026-12-20)
+addEventListener('error', (e) => { if (ownError(e, location.href)) showError(`${e.message} (${(e.filename || '').split('/').pop()}:${e.lineno})`); });
 addEventListener('unhandledrejection', (e) => showError(`Promise: ${e.reason && (e.reason.stack || e.reason)}`));
 
 // ---------- state ----------
