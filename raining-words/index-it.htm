@@ -2011,6 +2011,9 @@ body:has(.splash) .landscape,.lightMode .landscape{display:none}
 </style><style>
 #startLanguage{display:none;position:fixed;left:max(15px,env(safe-area-inset-left));top:max(15px,env(safe-area-inset-top));z-index:10002;border-radius:30px;background:#041727da;color:var(--gold);font:700 14px/40px system-ui;text-align:center;width:52px;border:1px solid var(--line);text-decoration:none}
 body:has(.splash) #startLanguage{display:block}
+#startCredit{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));z-index:10002;font:500 11px system-ui;letter-spacing:.03em;color:#fff7e6b3;text-decoration:none;text-shadow:0 1px 4px #000;white-space:nowrap;padding:4px 8px}
+#startCredit:hover,#startCredit:focus-visible{color:var(--cream);text-decoration:underline}
+body:has(.splash) #startCredit{display:block}
 #startLanguage:focus-visible,#langSwitch:focus-visible{outline:2px solid #ffe197}
 </style><style>
 /* Desktop guide occupies the space formerly reserved below the board. */
@@ -2056,6 +2059,7 @@ body:has(.splash) #startLanguage{display:block}
 <div id="curtain" aria-live="polite"><small></small><b></b></div>
 <div id="newLook" hidden role="status"><div></div><span>Nuovo look<b></b></span></div>
 <a id="startLanguage" href="index.htm" hreflang="en" lang="en" aria-label="English" title="English">EN</a>
+<a id="startCredit" href="https://morano.it" target="_blank" rel="noopener">Creato da Gabriele Morano</a>
 <button id="startSound" title="Audio e musica" aria-haspopup="dialog">♫ Tocca per ascoltare</button>
 <dialog id="mixer" aria-labelledby="audioTitle">
  <div class="mixPanel">
@@ -2393,7 +2397,7 @@ body:has(.splash) #startLanguage{display:block}
                     </div>
                 </div>
                 </div>
-            <div class="game-footer">Un gioco di <a href="https://morano.it" target="_blank" style="color:inherit;text-decoration:underline">Gabriele Morano</a></div>
+            <div class="game-footer"><a href="https://morano.it" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Creato da Gabriele Morano</a></div>
         </div>
     </div>
 
@@ -2436,7 +2440,7 @@ body:has(.splash) #startLanguage{display:block}
                 // Save migration belongs to the game that understands the new schema.
                 // Never reset game data in response to a server version change.
                 const key = 'rw_it_release_schema_' + CAREER_SCHEMA;
-                const previous = localStorage.getItem(key) || '20261219084349';
+                const previous = localStorage.getItem(key) || '20261221081154';
                 if (previous === build || refreshed === build) {
                     localStorage.setItem(key, build);
                     return;
