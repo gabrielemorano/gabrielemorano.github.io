@@ -2,7 +2,7 @@
 // Online, the newest page is always taken (network first); offline, the kept copy. A new page has a new VERSION.
 // The store is shared by every page of the site: only this game's own old copies are cleared. One copy of a page is
 // kept, whatever its address carries after the ? (the marks a messenger puts there).
-const VERSION = 'lullabyss-7583f7759b4f';
+const VERSION = 'lullabyss-633e7927ce92';
 const KEEP = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'favicon-32.png'];
 // (an answer that was sent on from another address is kept as a plain copy: a browser takes no other for a page)
 const plain = async (res) => (res.redirected ? new Response(await res.blob(), { status: 200, headers: res.headers }) : res);

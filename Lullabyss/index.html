@@ -148,8 +148,8 @@
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .72 0 0 0 0 .75 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='%75rl(%23n)' opacity='.22'/%3E%3C/svg%3E");
     --cut: 11px;
   }
-  :is(#start, #home-menu .menu, #cleared .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go)[hidden] { display: none; }
-  :is(#start, #home-menu .menu, #cleared .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go) {
+  :is(#start, #home-menu .menu, #cleared .menu, #levels .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go)[hidden] { display: none; }
+  :is(#start, #home-menu .menu, #cleared .menu, #levels .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go) {
     position: relative; isolation: isolate; display: flex; align-items: center; justify-content: flex-start; gap: 0; width: 100%;
     min-height: 56px; padding: 10px 44px 10px 54px; margin: 0; border: 0; border-radius: 0; text-align: left; text-decoration: none;
     font-family: "DIN Alternate", "Avenir Next Condensed", Bahnschrift, "Segoe UI", system-ui, sans-serif; font-size: 15px; font-weight: 600;
@@ -159,7 +159,7 @@
     transition: filter 0.2s;
   }
 
-  :is(#start, #home-menu .menu, #cleared .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go)::before {
+  :is(#start, #home-menu .menu, #cleared .menu, #levels .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go)::before {
     content: ''; position: absolute; z-index: -1; inset: 1px; pointer-events: none;
     clip-path: polygon(calc(var(--cut) - 0.4px) 0, 100% 0, 100% calc(100% - var(--cut) + 0.4px), calc(100% - var(--cut) + 0.4px) 100%, 0 100%, 0 calc(var(--cut) - 0.4px));
     background:
@@ -261,18 +261,18 @@
   }
   @keyframes pulse { from { background-position: -70% 0; } to { background-position: 170% 0; } }
 
-  :is(#start, #home-menu .menu, #cleared .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go):active { animation: flicker 0.16s steps(1) 1; filter: brightness(1.5); }
+  :is(#start, #home-menu .menu, #cleared .menu, #levels .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go):active { animation: flicker 0.16s steps(1) 1; filter: brightness(1.5); }
   @keyframes flicker { 0% { filter: brightness(0.5); } 35% { filter: brightness(1.7); } 60% { filter: brightness(0.8); } 100% { filter: brightness(1.5); } }
 
-  :is(#start, #home-menu .menu, #cleared .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go):focus-visible { outline: none; }
-  :is(#start, #home-menu .menu, #cleared .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go):focus-visible::before { box-shadow: inset 0 0 0 2px #fff; }
-  @media (prefers-reduced-motion: reduce) { #title #start::after { animation: none; display: none; } :is(#start, #home-menu .menu, #cleared .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go):active { animation: none; } }
+  :is(#start, #home-menu .menu, #cleared .menu, #levels .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go):focus-visible { outline: none; }
+  :is(#start, #home-menu .menu, #cleared .menu, #levels .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go):focus-visible::before { box-shadow: inset 0 0 0 2px #fff; }
+  @media (prefers-reduced-motion: reduce) { #title #start::after { animation: none; display: none; } :is(#start, #home-menu .menu, #cleared .menu, #levels .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go):active { animation: none; } }
   #home-head h2 { font-style: italic; }
   #levels h1, #cleared h1 { color: var(--glow); }
-  #cleared .menu:is(.menu) { padding-left: 24px; }
+  :is(#cleared, #levels) .menu:is(.menu) { padding-left: 24px; }
 
   @media (max-width: 359px) {
-    :is(#start, #home-menu .menu, #cleared .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go) { padding-left: 50px; padding-right: 38px; letter-spacing: 0.1em; font-size: 14px; }
+    :is(#start, #home-menu .menu, #cleared .menu, #levels .menu, #resume, #paused-restart, #next, #retry, #ready-next, #ready-go, #finale-go) { padding-left: 50px; padding-right: 38px; letter-spacing: 0.1em; font-size: 14px; }
     #start, #resume { font-size: 16px; letter-spacing: 0.18em; }
     #start small { left: 50px; right: 38px; }
   }
@@ -380,6 +380,10 @@
   #finale-soon { margin: 0; color: var(--glow); letter-spacing: 0.18em; text-transform: uppercase; font-size: 14px; }
   #finale-go { --plate-icon: var(--ic-resume); }
   @media (prefers-reduced-motion: reduce) { #finale.flicker #finale-light { animation: none; } }
+  #keep { display: grid; gap: 10px; }
+  #keep[hidden], #keep-link[hidden] { display: none; }
+  #keep p { margin: 0; }
+  #keep-link { width: 100%; min-height: 44px; padding: 8px 10px; font: 16px/1.3 inherit; font-family: inherit; color: var(--ink); background: #0b1418; border: 1px solid var(--edge); border-radius: 0; -webkit-user-select: text; user-select: text; }
   #level-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   #level-list li { position: relative; isolation: isolate; min-height: 56px; display: grid; align-items: center; border: 0; border-radius: 0; background: var(--edge); clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); color: var(--dim); text-align: center; letter-spacing: 0.2em; }
   #level-list li::before { content: ''; position: absolute; inset: 1px; z-index: -1; clip-path: polygon(calc(var(--cut) - 0.4px) 0, 100% 0, 100% calc(100% - var(--cut) + 0.4px), calc(100% - var(--cut) + 0.4px) 100%, 0 100%, 0 calc(var(--cut) - 0.4px)); background: repeating-linear-gradient(97deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 11px), var(--grain) 0 0 / 96px 96px, rgba(13, 17, 20, 0.86); }
@@ -854,6 +858,12 @@
 <section class="screen" id="levels" hidden>
   <button id="levels-back" aria-label="Back" data-t-label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
   <h1 data-t>Levels</h1>
+  
+  <div id="keep" hidden>
+    <p class="small" id="keep-note" role="status"></p>
+    <button id="keep-btn" class="menu" data-t>Save my progress</button>
+    <input id="keep-link" type="text" readonly hidden aria-labelledby="keep-btn">
+  </div>
   <ul id="level-list"></ul>
 </section>
 
@@ -1405,6 +1415,11 @@ const FR = {
   "No motion data, so you cannot turn. Allow motion sensors for this site in the browser’s settings, or open the link in another browser.": "Sans données de mouvement, vous ne pouvez pas tourner. Autorisez les capteurs de mouvement pour ce site dans les paramètres du navigateur, ou ouvrez le lien dans un autre.",
   "On Android, allow motion sensors for this site in the browser’s settings.": "Sur Android, autorisez les capteurs de mouvement pour ce site dans les paramètres du navigateur.",
   "Safari on an iPhone deletes them after 7 days without a visit. Keep the link of each level: it holds the whole level.": "Safari sur iPhone les efface après 7 jours sans visite. Gardez le lien de chaque niveau : il contient tout le niveau.",
+  "Safari on an iPhone deletes your progress after 7 days without a visit. Save it as a link and send it to yourself: the link brings it back.": "Safari sur iPhone efface votre progression après 7 jours sans visite. Enregistrez-la sous forme de lien et envoyez-vous ce lien : il la restaure.",
+  "Save my progress": "Enregistrer ma progression",
+  "My progress in LULLABYSS": "Ma progression dans LULLABYSS",
+  "Your progress is back. Levels done: {n}.": "Votre progression est restaurée. Niveaux terminés : {n}.",
+  "This progress link is damaged or incomplete. Open the whole link again.": "Ce lien de progression est endommagé ou incomplet. Rouvrez le lien en entier.",
 };
 
 return { FR };
@@ -1856,6 +1871,11 @@ const ES = {
   "No motion data, so you cannot turn. Allow motion sensors for this site in the browser’s settings, or open the link in another browser.": "Sin datos de movimiento, no puedes girar. Permite los sensores de movimiento para este sitio en la configuración del navegador, o abre el enlace en otro navegador.",
   "On Android, allow motion sensors for this site in the browser’s settings.": "En Android, permite los sensores de movimiento para este sitio en la configuración del navegador.",
   "Safari on an iPhone deletes them after 7 days without a visit. Keep the link of each level: it holds the whole level.": "Safari en el iPhone los borra tras 7 días sin visitas. Guarda el enlace de cada nivel: contiene el nivel entero.",
+  "Safari on an iPhone deletes your progress after 7 days without a visit. Save it as a link and send it to yourself: the link brings it back.": "Safari en el iPhone borra tu progreso tras 7 días sin visitas. Guárdalo como enlace y envíatelo: el enlace lo restaura.",
+  "Save my progress": "Guardar mi progreso",
+  "My progress in LULLABYSS": "Mi progreso en LULLABYSS",
+  "Your progress is back. Levels done: {n}.": "Tu progreso se ha restaurado. Niveles completados: {n}.",
+  "This progress link is damaged or incomplete. Open the whole link again.": "Este enlace de progreso está dañado o incompleto. Vuelve a abrir el enlace completo.",
 };
 
 return { ES };
@@ -2307,6 +2327,11 @@ const IT = {
   "No motion data, so you cannot turn. Allow motion sensors for this site in the browser’s settings, or open the link in another browser.": "Nessun dato di movimento: non puoi girarti. Consenti i sensori di movimento per questo sito nelle impostazioni del browser, oppure apri il link in un altro browser.",
   "On Android, allow motion sensors for this site in the browser’s settings.": "Su Android, consenti i sensori di movimento per questo sito nelle impostazioni del browser.",
   "Safari on an iPhone deletes them after 7 days without a visit. Keep the link of each level: it holds the whole level.": "Safari su iPhone li cancella dopo 7 giorni senza visite. Conserva il link di ogni livello: contiene tutto il livello.",
+  "Safari on an iPhone deletes your progress after 7 days without a visit. Save it as a link and send it to yourself: the link brings it back.": "Safari su iPhone cancella i tuoi progressi dopo 7 giorni senza visite. Salvali in un link da inviarti: il link li ripristina.",
+  "Save my progress": "Salva i miei progressi",
+  "My progress in LULLABYSS": "I miei progressi in LULLABYSS",
+  "Your progress is back. Levels done: {n}.": "I tuoi progressi sono stati ripristinati. Livelli completati: {n}.",
+  "This progress link is damaged or incomplete. Open the whole link again.": "Questo link dei progressi è danneggiato o incompleto. Riapri il link per intero.",
 };
 
 return { IT };
@@ -2588,6 +2613,38 @@ function joined(a, b) {
 
 
 
+
+
+const sumOf = (text) => { let n = 7; for (const c of text) n = (n * 131 + c.charCodeAt(0)) % 1679616; return n.toString(36).padStart(4, '0'); };
+function progressLink(progress, seen, href) {
+  const parts = Object.entries(progress.best).map(([id, secs]) => [id, Math.ceil(Math.round(secs * 1e4) / 1e3), ...(id in progress.walked ? [Math.round(progress.walked[id])] : [])].join('_'));
+  if (seen) parts.push('end');
+  const text = parts.join('.');
+  return `${String(href).replace(/#.*$/s, '')}#progress=${text}.${sumOf(text)}`;
+}
+
+function progressFromHash(hash) {
+
+  const found = /(?:^#?|&)progress=([A-Za-z0-9._-]*)/.exec(String(hash ?? ''));
+  if (!found) return null;
+  const parts = found[1].replace(/[._-]+$/, '').split('.');
+  const sum = parts.pop();
+  const bad = () => new Error(t('This progress link is damaged or incomplete. Open the whole link again.'));
+  if (!parts.length || sumOf(parts.join('.')) !== sum) throw bad();
+  const out = { best: {}, walked: {} };
+  let seen = false;
+  for (const part of parts) {
+    if (part === 'end') { seen = true; continue; }
+    const one = /^([a-z]+(?:-\d+)?)_(\d{1,7})(?:_(\d{1,6}))?$/.exec(part);
+    if (!one || !Number(one[2])) throw bad();
+    out.best[one[1]] = Number(one[2]) / 10;
+    if (one[3] !== undefined) out.walked[one[1]] = Number(one[3]);
+  }
+  return { progress: out, seen };
+}
+
+
+
 function levelStates(progress, ids, { all = false } = {}) {
   return ids.map((id, i) => {
     if (id in progress.best) return { state: 'done', best: progress.best[id], ...(id in progress.walked ? { walked: progress.walked[id] } : {}) };
@@ -2611,7 +2668,7 @@ function endingState(progress, ids, seen, { all = false } = {}) {
   return all || ids[ids.length - 1] in progress.best ? 'open' : 'locked';
 }
 
-return { PROGRESS_KEY, levelId, readProgress, finished, joined, levelStates, nextLevel, endSays, endingState };
+return { PROGRESS_KEY, levelId, readProgress, finished, joined, progressLink, progressFromHash, levelStates, nextLevel, endSays, endingState };
 })();
 
 const __mod_heading = (() => {
@@ -12441,6 +12498,23 @@ const STYLE = `
 
 const SAFARI = typeof navigator !== 'undefined' && navigator.standalone !== true
   && (/iP(hone|ad|od)/.test(navigator.userAgent ?? '') || (/Macintosh/.test(navigator.userAgent ?? '') && navigator.maxTouchPoints > 1));
+
+
+async function sendLink(title, url) {
+  try {
+    if (navigator.share) {
+      await navigator.share({ title, url });
+      return 'shared';
+    }
+    if (!navigator.clipboard?.writeText) return 'by hand';
+
+    await Promise.race([navigator.clipboard.writeText(url), new Promise((_, refuse) => setTimeout(() => refuse(new Error('no answer')), 2500))]);
+    return 'copied';
+  } catch (e) {
+    return e?.name === 'AbortError' ? 'no' : 'by hand';
+  }
+}
+
 const TEMPLATE = `
 <div id="ed-wait" role="status" hidden><div class="ed-wait-rings" aria-hidden="true"><i></i><i></i><i></i><b></b></div><p>${t('Drawing a level…')}</p></div>
 <div id="ed-list">
@@ -13558,29 +13632,18 @@ function setupEditor({ root, storage, play, close, hide = null, now = () => Date
     const local = /^file:/.test(link) ? ` ${t('(This game is open from a file: the link works only where the game is at the same place.)')}` : '';
     const box = q('#ed-link-box');
     box.hidden = true;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: t('A level for LULLABYSS: {name}', { name: room.name }), url: link });
-        tell(`${t('Shared.')}${local}`);
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    const how = await sendLink(t('A level for LULLABYSS: {name}', { name: room.name }), link);
+    if (how === 'shared') tell(`${t('Shared.')}${local}`);
+    else if (how === 'copied') tell(`${t('Link copied ({n} characters). Paste it in a message.', { n: link.length })}${local}`);
+    else if (how === 'no') tell(t('Not shared.'));
+    else {
 
-        await Promise.race([navigator.clipboard.writeText(link), new Promise((_, refuse) => setTimeout(() => refuse(new Error('no answer')), 2500))]);
-        tell(`${t('Link copied ({n} characters). Paste it in a message.', { n: link.length })}${local}`);
-      } else {
-        throw new Error('no way to share');
-      }
-    } catch (e) {
-      if (e && e.name === 'AbortError') {
-        tell(t('Not shared.'));
-      } else {
-
-        q(edit ? '#ed-dock .ed-slot' : '#ed-list .ed-slot').appendChild(box);
-        q('#ed-link').value = link;
-        box.hidden = false;
-        q('#ed-link').focus();
-        q('#ed-link').select();
-        tell(`${t('Copy this link and send it.')}${local}`);
-      }
+      q(edit ? '#ed-dock .ed-slot' : '#ed-list .ed-slot').appendChild(box);
+      q('#ed-link').value = link;
+      box.hidden = false;
+      q('#ed-link').focus();
+      q('#ed-link').select();
+      tell(`${t('Copy this link and send it.')}${local}`);
     }
   }
 
@@ -13648,7 +13711,7 @@ function setupEditor({ root, storage, play, close, hide = null, now = () => Date
   };
 }
 
-return { EDITOR_INK, wayOut, thumbPixels, drawPlan, setupEditor };
+return { EDITOR_INK, wayOut, thumbPixels, drawPlan, SAFARI, sendLink, setupEditor };
 })();
 
 const __mod_audio = (() => {
@@ -14122,6 +14185,12 @@ function aimAt(right, fwd, up = 0) {
   if (len < 0.05) return [0, 0, 1];
   return [right / len, up / len, fwd / len];
 }
+
+
+
+
+
+const FAINT = 1e-7;
 
 class Voice {
   constructor(eng, reverbSend = 0.25, out = eng.bus, revOut = eng.reverbIn) {
@@ -15627,7 +15696,9 @@ class AudioEngine {
       const click = new Voice(this, 0.2);
       click.behindGain = 1;
       click.behindCutoff = 20000;
-      return { body, breath, scream, click, clickLevel: 0 };
+      const faint = g(0);
+      faint.connect(click.oldWay);
+      return { body, breath, scream, click, faint, clickLevel: 0 };
     });
     this.steady = [this.hum, this.wall, this.creakV];
     this.voices = [...this.steady, ...this.drips, ...this.beam, ...this.pack.flatMap((p) => [p.body, p.scream, p.click])];
@@ -15745,6 +15816,13 @@ class AudioEngine {
     box.connect(this.musicGain);
     box.start(t);
     wow.start(t);
+
+    const faint = ctx.createBufferSource();
+    faint.buffer = ctx.createBuffer(1, ctx.sampleRate >> 2, ctx.sampleRate);
+    faint.buffer.getChannelData(0).fill(FAINT);
+    faint.loop = true;
+    for (const p of this.pack) faint.connect(p.faint);
+    faint.start(t);
 
 
     this.pack.forEach((p, i) => {
@@ -16144,6 +16222,8 @@ class AudioEngine {
       const cr = heard[i];
       let breath = 0;
       p.clickLevel = 0;
+      const awake = cr && !this.spatial ? 1 : 0;
+      if (p.awake !== awake) p.faint.gain.value = p.awake = awake;
       if (!cr && !(t < p.wake)) return;
       if (cr) {
         p.wake = t + PACK_TAIL_S;
@@ -17249,8 +17329,10 @@ class Renderer {
   resize() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     this.dpr = dpr;
-    this.w = innerWidth;
-    this.h = innerHeight;
+
+    const large = (globalThis.visualViewport?.scale ?? 1) > 1.01;
+    this.w = large ? this.canvas.clientWidth : innerWidth;
+    this.h = large ? this.canvas.clientHeight : innerHeight;
     this.canvas.width = Math.round(this.w * dpr);
     this.canvas.height = Math.round(this.h * dpr);
     this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -18399,6 +18481,8 @@ function setupInput(el, { onPing, onCall, onWalk, onTurn, active: playing = () =
     else if (what === 'stop') onWalk(false);
   };
 
+
+  const where = (e) => { const z = globalThis.visualViewport?.scale || 1; return [e.clientX * z, e.clientY * z, e.timeStamp]; };
   el.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     if (active !== null) {
@@ -18410,7 +18494,7 @@ function setupInput(el, { onPing, onCall, onWalk, onTurn, active: playing = () =
     }
     active = e.pointerId;
     try { el.setPointerCapture(e.pointerId); } catch {   }
-    const mine = (touch = new Touch(e.clientX, e.clientY, e.timeStamp));
+    const mine = (touch = new Touch(...where(e)));
 
     timers = [HOLD_MS, FLICK_MS].map((ms) => setTimeout(() => {
       if (touch === mine) act(touch.tick(mine.t0 + ms));
@@ -18418,11 +18502,11 @@ function setupInput(el, { onPing, onCall, onWalk, onTurn, active: playing = () =
   });
   el.addEventListener('pointermove', (e) => {
     if (e.pointerId !== active || !touch) return;
-    act(touch.move(e.clientX, e.clientY, e.timeStamp));
+    act(touch.move(...where(e)));
   });
   el.addEventListener('pointerup', (e) => {
     if (e.pointerId !== active || !touch) return;
-    act(touch.up(e.clientX, e.clientY, e.timeStamp));
+    act(touch.up(...where(e)));
     end();
   });
   el.addEventListener('pointercancel', (e) => {
@@ -21077,7 +21161,7 @@ const { StuckHints, Tutorial, CreatureHints, radarFor, PLAN_M, FAR_M } = __mod_t
 const { LESSON_MAPS, isLessonRoom, lessonMap, HUNT_MAP, isHuntRoom, isSpringRoom, GAME_ROOMS, isEarlyRoom, firstLevelPanels } = __mod_sequence;
 const { PLAYER, GOD, GAME_LINE } = __mod_player;
 const { LIGHT_RATE, readMode, rateFor, qualityOf, LoadWatch } = __mod_soundrate;
-const { PROGRESS_KEY, levelId, readProgress, joined, finished, levelStates, nextLevel, endSays, endingState } = __mod_progress;
+const { PROGRESS_KEY, levelId, readProgress, joined, finished, levelStates, nextLevel, endSays, endingState, progressLink, progressFromHash } = __mod_progress;
 const { t, tn, translateDom } = __mod_i18n;
 const { setupLangPick } = __mod_langpick;
 const { setupClicks, warmOnFirstTouch, counted: clicksCounted } = __mod_click;
@@ -21086,7 +21170,7 @@ const { Finale, bellSpots } = __mod_finale;
 const { forgetTiles } = __mod_blueprint;
 const { Renderer, drawMap, drawFlash, killPlan, flashLife, catchS } = __mod_render;
 const { setupInput, walkSpeedAt, walkNoise } = __mod_input;
-const { setupEditor } = __mod_editor;
+const { setupEditor, sendLink, SAFARI } = __mod_editor;
 const { newScareLog, scareFrame, scareEvent, scareLine } = __mod_scarelog;
 const { introAt, introPlan, introTime, introFlicker, OUTRO_S, INTRO_STUCK_S } = __mod_intro;
 const { KILLER } = __mod_killerdata;
@@ -21160,7 +21244,7 @@ if (linked) {
   $('room-bad').hidden = false;
 }
 
-addEventListener('hashchange', () => { if (/(?:^#?|&)room=/.test(location.hash)) location.reload(); });
+addEventListener('hashchange', () => { if (/(?:^#?|&)(?:room|progress)=/.test(location.hash)) location.reload(); });
 let deckNo = 0;
 let layoutOrder = [];
 const player = { x: 0, y: 0, h: 0 };
@@ -21669,6 +21753,24 @@ let progress = readProgress(null);
 let SAVE_KEY = PROGRESS_KEY;
 if (PLAYER) try { progress = readProgress(localStorage.getItem(SAVE_KEY)); } catch {   }
 
+if (PLAYER && /(?:^#?|&)progress=/.test(location.hash)) {
+  try {
+    const got = progressFromHash(location.hash);
+    progress = joined(progress, got.progress);
+    if (got.seen) endingSaw = true;
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(progress));
+      if (got.seen) localStorage.setItem(ENDING_KEY(), '1');
+    } catch {   }
+    $('room-note').textContent = t('Your progress is back. Levels done: {n}.', { n: LEVEL_IDS.filter((id) => id in progress.best).length });
+    $('room-note').hidden = false;
+  } catch (e) {
+    $('room-bad').textContent = e.message;
+    $('room-bad').hidden = false;
+  }
+  history.replaceState(history.state, '', location.pathname + location.search);
+}
+
 
 function playRoom(built, back, level) {
   unpause();
@@ -21692,7 +21794,26 @@ function paintStart() {
   if (says.length) $('start').setAttribute('aria-label', [t('Descend'), ...says].join('. ')); else $('start').removeAttribute('aria-label');
 }
 
+
+function paintKeep() {
+  $('keep').hidden = !SAFARI || !Object.keys(progress.best).length;
+  $('keep-link').hidden = true;
+  $('keep-note').textContent = t('Safari on an iPhone deletes your progress after 7 days without a visit. Save it as a link and send it to yourself: the link brings it back.');
+}
+$('keep-btn').addEventListener('click', async () => {
+  const link = progressLink(progress, endingSeen(), location.href.replace(/[?#].*$/s, ''));
+  const how = await sendLink(t('My progress in LULLABYSS'), link);
+  $('keep-note').textContent = how === 'shared' ? t('Shared.') : how === 'copied' ? t('Link copied ({n} characters). Paste it in a message.', { n: link.length })
+    : how === 'no' ? t('Not shared.') : t('Copy this link and send it.');
+  if (how !== 'by hand') return;
+  $('keep-link').value = link;
+  $('keep-link').hidden = false;
+  $('keep-link').focus();
+  $('keep-link').select();
+});
+
 function paintLevels() {
+  paintKeep();
   const list = $('level-list');
   list.textContent = '';
   levelStates(progress, LEVEL_IDS, { all: GOD }).forEach((state, i) => {
@@ -23603,11 +23724,35 @@ function show(id) {
   $('home-btn').hidden = id !== null || !mapOn;
   $('edit-btn').hidden = id !== null || !(room && room.back);
   $('pause-btn').hidden = !PLAYER || id !== null || !!intro;
+  if (id !== 'title' && !linked) $('room-note').hidden = true;
   if (id !== null) setTune(false);
   if (id !== null) setOptions(false);
   setHome(id === 'title');
   focusScreen(id);
   holdBack();
+  fitLevel(id === null || id === 'paused' || id === 'cleared');
+}
+
+
+
+
+
+const sight = window.visualViewport;
+let levelUp = false;
+let fitted = 1;
+let fittedAs = '';
+function fitLevel(up = levelUp) {
+  levelUp = up;
+  fitted = up && sight ? sight.scale : 1;
+  const as = fitted > 1.01 ? `translate(${sight.pageLeft}px, ${sight.pageTop}px) scale(${1 / fitted})` : '';
+  if (as === fittedAs) return;
+  document.body.style.transformOrigin = as && '0 0';
+  document.body.style.transform = fittedAs = as;
+}
+for (const what of ['resize', 'scroll']) {
+  sight?.addEventListener(what, () => {
+    if (levelUp && (mode === 'playing' || mode === 'caught' || sight.scale <= fitted * 1.01)) fitLevel();
+  });
 }
 
 function focusScreen(id) {
