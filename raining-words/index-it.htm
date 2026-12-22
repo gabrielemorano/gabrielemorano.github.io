@@ -9,6 +9,9 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            /* No double-tap zoom: fast taps on iPhone were zooming the page. Scrolling and
+               pinch zoom still work. On every element, not just html, so inner scrollers are covered. */
+            touch-action: manipulation;
         }
 
         body {
@@ -2440,7 +2443,7 @@ body:has(.splash) #startCredit{display:block}
                 // Save migration belongs to the game that understands the new schema.
                 // Never reset game data in response to a server version change.
                 const key = 'rw_it_release_schema_' + CAREER_SCHEMA;
-                const previous = localStorage.getItem(key) || '20261221081154';
+                const previous = localStorage.getItem(key) || '20261222073325';
                 if (previous === build || refreshed === build) {
                     localStorage.setItem(key, build);
                     return;
