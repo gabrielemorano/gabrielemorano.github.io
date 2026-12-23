@@ -1,9 +1,17 @@
 <!doctype html>
+<!--
+Add to the page's address:
+  ?activity=Tennis   fills in the activity (max 80 characters)
+  ?lang=it           opens it in Italian (en: English)
+  ?activity=Table%20tennis&lang=en   both
+In the name write %20 for a space, %26 for &, %2B for +
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>16Q</title>
+<meta name="version" content="v4">
 <meta name="description" content="Sixteen questions to track your Talent, Technique, Training and Target in any activity. Works offline.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23164f8a'/%3E%3Cg fill='none' stroke-width='5.5'%3E%3Cpath d='M9.6 23.4A9 9 0 1 1 22.4 23.4' stroke='%23fff' stroke-opacity='.4'/%3E%3Cpath d='M9.6 23.4A9 9 0 0 1 16 8' stroke='%23fff'/%3E%3C/g%3E%3Ccircle cx='16' cy='17' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
 <style>/* covers: U+0020-007E,U+00A0-00AC,U+00AE-017F,U+0218-021B,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+2039-203A,U+20AC */
@@ -122,6 +130,8 @@ button { -webkit-tap-highlight-color: transparent; }
 .drawer__langs button:last-child { border-radius: 0 calc(var(--r-key) - 1px) calc(var(--r-key) - 1px) 0; }
 .drawer__langs button:focus-visible { position: relative; z-index: 1; }
 .drawer__langs button[aria-pressed="true"] { background: var(--blue-ink); color: #fff; }
+
+.drawer__version { margin: auto 0 0; padding-top: 16px; font-size: var(--fs-label); color: var(--ink-2); }
 
 
 .essay { position: fixed; inset: 0; z-index: 30; display: flex; align-items: stretch; justify-content: center; }
@@ -249,7 +259,7 @@ body[data-view="start"] { background: var(--wash); }
   box-shadow: 0 1px 2px rgba(16, 38, 63, .08), 0 18px 40px rgba(16, 38, 63, .10); }
 .start__title { align-self: flex-start; max-width: 100%; margin-bottom: 2px; font: 700 28px/1 var(--font-num); color: var(--ink); }
 
-.resume { display: flex; align-items: center; gap: 14px; min-height: 60px; margin-bottom: 10px; padding: 11px 16px 11px 18px;
+.resume { display: flex; scroll-margin: 12px; align-items: center; gap: 14px; min-height: 60px; margin-bottom: 10px; padding: 11px 16px 11px 18px;
   border: 0; border-radius: var(--r-key); background: var(--blue-ink); color: #fff; text-align: left; cursor: pointer;
   box-shadow: 0 3px 0 var(--ink); transition: transform 90ms ease, box-shadow 90ms ease; }
 .resume:active { transform: translateY(3px); box-shadow: none; }
@@ -1113,6 +1123,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
       "scale_low": "Strongly disagree",
       "scale_high": "Strongly agree",
       "begin": "Begin",
+      "start_again": "Start again",
       "history": "History",
       "data": "Data",
       "view": "View",
@@ -1170,6 +1181,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
       "png_failed": "Image export failed.",
       "history_empty": "No saved assessments yet.",
       "no_storage": "This browser is not allowing local storage, so nothing can be kept between visits. You can still complete an assessment and export it.",
+      "no_room": "This browser has no room left to save: an unfinished assessment is kept only while this page is open. You can still complete it and export it.",
       "data_note": "Results are saved in this browser. Every local copy of this file shares one store, so another copy can see and overwrite them. The exported file is the durable copy — export regularly.",
       "tap_number": "Tap a number",
       "how_to_score": "How do I score this?",
@@ -1373,6 +1385,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
       "scale_low": "Per nulla d’accordo",
       "scale_high": "Assolutamente d’accordo",
       "begin": "Inizia",
+      "start_again": "Ricomincia",
       "history": "Cronologia",
       "data": "Dati",
       "view": "Visualizza",
@@ -1430,6 +1443,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
       "png_failed": "Esportazione dell’immagine non riuscita.",
       "history_empty": "Nessuna valutazione salvata.",
       "no_storage": "Questo browser non consente l’archiviazione locale, quindi nulla verrà conservato tra una visita e l’altra. Puoi comunque completare una valutazione ed esportarla.",
+      "no_room": "Il browser non ha più spazio per salvare: una valutazione non terminata resta solo finché questa pagina è aperta. Puoi comunque completarla ed esportarla.",
       "data_note": "I risultati sono salvati in questo browser. Tutte le copie locali di questo file condividono lo stesso archivio, quindi un’altra copia può leggerli e sovrascriverli. Il file esportato è la copia durevole — esporta regolarmente.",
       "tap_number": "Tocca un numero",
       "how_to_score": "Come assegno il punteggio?",
@@ -2761,7 +2775,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
 
   // ---------- state ----------
   const S = { lang: 'en', storage: null, activity: '', answers: new Array(16).fill(null),
-              qIndex: 0, selected: [], confirmId: null, lastResult: null, busy: false, taught: false, used: { essay: false, tips: false }, pulsed: [],
+              id: '', qIndex: 0, selected: [], confirmId: null, lastResult: null, busy: false, taught: false, used: { essay: false, tips: false }, pulsed: [],
               view: 'start', notice: null, data: null, bookArrived: false,
               draft: null, record: null, unsaved: [] };
 
@@ -2816,9 +2830,11 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
 
   // ---------- the assessment under way ----------
   // Every answer is kept as it is given, so a reload, the browser's Back or a trip to
-  // another screen loses nothing: the start screen offers to continue. One draft, the
-  // latest; a new assessment takes its place with its first answer, and a saved one
-  // makes room again. The copy in S serves a browser that refuses storage.
+  // another screen loses nothing: the start screen offers to continue. There is one place in
+  // the store for the draft under way, and every tab writes to it. Another activity's draft
+  // found there joins the waiting ones, the latest last. An activity has one at a time, and
+  // its id is the id of its result from the first question on, in every tab.
+  // S.draft is the one on the Continue button.
   function validDraft(d) {
     if (!d || typeof d.activity !== 'string' || !d.activity.trim()) return false;
     if (!Array.isArray(d.answers) || d.answers.length !== 16) return false;
@@ -2827,52 +2843,145 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     return n > 0 && d.answers.every((v, i) => (i < n ? Number.isInteger(v) && v >= 0 && v <= 9 : v === null))
       && Number.isInteger(d.qIndex) && d.qIndex >= 0 && d.qIndex <= n;
   }
-  function readDraft() {
-    try {
-      const d = JSON.parse(S.storage.getItem(DRAFT_KEY));
-      return validDraft(d) ? { activity: d.activity, answers: d.answers, qIndex: d.qIndex } : null;
-    } catch (_) { return null; }
+  const WAIT_KEY = '16q.v2.waiting', WAIT_MAX = 200;
+  // Drafts the browser refused to keep, by activity: { d, base }. They serve while the page
+  // is open, until another tab goes on with the one in the store.
+  const loose = new Map();
+  let asked = null;   // the activity asked for by name (Begin, a link), else the latest is offered
+  // What the store held for the activity on screen when this tab last read or wrote it. No
+  // tab writes over anything else: what it does not know yet is shown first.
+  let base = '';
+  const mark = (d) => (d ? JSON.stringify([d.id, d.answers]) : '');
+  // an older copy of the page leaves drafts without an id
+  const only = ({ id, activity, answers, qIndex }) => ({ id: typeof id === 'string' ? id : '', activity, answers, qIndex });
+  function read(key) { try { return JSON.parse(S.storage.getItem(key)); } catch (_) { return null; } }
+  // All that is in the store, each activity once, the latest last.
+  function kept() {
+    const list = read(WAIT_KEY), all = new Map();
+    for (const d of (Array.isArray(list) ? list : []).concat(read(DRAFT_KEY))) {
+      if (validDraft(d)) { all.delete(d.activity); all.set(d.activity, only(d)); }
+    }
+    return Array.from(all.values());
   }
-  // There is one place for a draft, and every tab writes to it. `mine` is the text this
-  // page wrote there for the assessment on screen; `displaced` is another assessment's
-  // draft that it took the place of (from another tab, or begun here and left). When this
-  // one is done the other goes back, so finishing never costs someone else's answers.
-  let mine = null, displaced = null, displacedAt = 0;
-  // The record the browser refused to keep, when S.draft is the way back to it: answered
-  // again, it is the same assessment and not a second one.
-  let draftOf = null;
-  function keepDraft(qIndex) {
-    const d = { activity: S.activity, answers: S.answers.slice(), qIndex };
+  const named = (list, activity) => list.find((d) => d.activity === activity) || null;
+  const inStore = (activity) => named(kept(), activity);
+  const isDone = (id) => store.load(S.storage).assessments.some((r) => r.id === id);
+  function unfinished() {
+    const list = kept();
+    for (const [activity, l] of loose) {
+      const there = named(list, activity);
+      if (mark(there) !== l.base && (there || isDone(l.d.id))) { loose.delete(activity); continue; }
+      if (there) list.splice(list.indexOf(there), 1);
+      list.push(l.d);
+    }
+    return list;
+  }
+  function offer() {
+    const list = unfinished();
+    S.draft = named(list, asked) || list.pop() || null;
+  }
+  // Whatever the way here, what this tab has not seen is not written over; and nothing that
+  // is kept leaves one place before it is in the other.
+  function write(d) {
+    if (mark(inStore(S.activity)) !== base) throw 0;
+    const under = read(DRAFT_KEY) || {};
+    if (!d && under.activity === S.activity) S.storage.removeItem(DRAFT_KEY);
+    const others = kept().filter((w) => w.activity !== S.activity && (d || w.activity !== under.activity)).slice(-WAIT_MAX);
+    const before = S.storage.getItem(WAIT_KEY);
+    const wait = (v) => { if (v) S.storage.setItem(WAIT_KEY, v); else S.storage.removeItem(WAIT_KEY); };
+    wait(others.length && JSON.stringify(others));
+    try { if (d) S.storage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) { wait(before); throw e; }
+    base = mark(d);
+  }
+  function keepDraft(qIndex, answers = S.answers) {
+    const d = { id: S.id, activity: S.activity, answers: answers.slice(), qIndex };
     if (!validDraft(d)) return;
-    S.draft = d;
-    draftOf = S.record;
-    const text = JSON.stringify(d);
-    try {
-      const there = S.storage.getItem(DRAFT_KEY);
-      if (there && there !== mine) { displaced = there; displacedAt = Date.now(); }
-      S.storage.setItem(DRAFT_KEY, text);
-      mine = text;
-    } catch (_) { /* refused: S.draft still serves this visit */ }
+    asked = null;
+    loose.delete(d.activity);
+    try { write(d); } catch (_) { loose.set(d.activity, { d, base }); }
   }
   function endDraft() {
-    try {
-      const there = S.storage.getItem(DRAFT_KEY);
-      if (there === mine) {
-        S.storage.removeItem(DRAFT_KEY);
-        // The same activity left behind was started again on purpose: that one stays gone.
-        // So does one that another tab has finished since.
-        const other = displaced && JSON.parse(displaced);
-        const finished = (d) => store.load(S.storage).assessments
-          .some((r) => r.activity === d.activity && Date.parse(r.date) >= displacedAt);
-        if (validDraft(other) && other.activity !== S.activity && !finished(other)) S.storage.setItem(DRAFT_KEY, displaced);
-      }
-    } catch (_) { /* refused, or a displaced text that was no draft */ }
-    mine = null; displaced = null; draftOf = null;
-    S.draft = readDraft();
+    asked = null;
+    loose.delete(S.activity);
+    try { write(null); } catch (_) { /* begun again elsewhere: that one stays */ }
   }
 
-  // The language chosen here, else the browser's own first language, else English.
+  // ---------- several tabs ----------
+  // Another tab may have gone on with, finished or begun something since this one was last
+  // looked at. So it looks again when the reader comes back to it, when the other tab writes,
+  // and at the press itself. True when the screen has changed.
+  function catchUp() {
+    if (S.view === 'start') return paintOffer();
+    if (S.view === 'history') return repaintHistory();
+    return S.view === 'quiz' && catchUpQuiz();
+  }
+  // Not under a text being read or an open menu: once it is closed.
+  let behind = false;
+  function look() {
+    behind = essayIsOpen() || drawerIsOpen();
+    if (!behind) catchUp();
+  }
+  function catchUpQuiz() {
+    if (!S.answers.includes(null)) return false;   // a result already
+    const now = inStore(S.activity);
+    if (mark(now) === base) return false;
+    // gone from the store without a result: emptied by hand, and what is on screen stays
+    if (!now && !isDone(S.id)) { base = ''; return false; }
+    if (now) enterQuiz(Object.assign(now, { id: now.id || S.id })); else { cancelAdvance(); S.activity = ''; backToStart(); }
+    return true;
+  }
+
+  // ---------- what a link can say: ?activity=Tennis&lang=it ----------
+  const ACTIVITY_MAX = 80;
+  function fromLink(name) {
+    try { return new URLSearchParams(global.location.search).get(name) || ''; } catch (_) { return ''; }
+  }
+  // As if it had been typed: on one line, and no longer than the field takes. Characters that
+  // cannot be seen are left out (the joiners inside an emoji stay), and a name that was badly
+  // encoded, or has nothing to see in it, is no name.
+  const short = (name) => name.slice(0, ACTIVITY_MAX).replace(/[\uD800-\uDBFF]$/, '').trim();
+  function linkActivity() {
+    const name = fromLink('activity').normalize('NFC')
+      .replace(/[\u00ad\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/[\s\p{Cc}]+/gu, ' ').trim();
+    return name.includes('\uFFFD') || !/[^\p{C}\p{M}\p{Z}]/u.test(short(name)) ? '' : name;
+  }
+  // An activity the reader has already, under way, waiting or done, comes in the reader's own
+  // spelling: "tennis" in a link is not a second activity beside "Tennis". One that waits is
+  // the one to continue when the link is followed; the page loaded again keeps what was done
+  // last there. The browser's entry for the page says which it is.
+  function openLink() {
+    const name = linkActivity(), entry = global.history && global.history.state;
+    const plain = (n) => n.normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+    const like = [name, short(name)].map(plain);
+    const own = (names) => names.find((n) => n === name) || names.find((n) => like.includes(plain(n)));
+    const left = own(unfinished().map((d) => d.activity).reverse());
+    if (left && !(entry && (entry.link || entry.q16))) asked = left;
+    if (name) {
+      try { global.history.replaceState(Object.assign({}, entry, { link: 1 }), ''); } catch (_) { /* refused */ }
+    }
+    S.activity = left || own(allActivities()) || short(name);
+    freeField();
+  }
+  function linkLang() {
+    const m = /^(en|it)(?![a-z])/i.exec(fromLink('lang'));
+    return m ? m[1].toLowerCase() : null;
+  }
+  // A link that names a language names the one on screen, so that loading the page again
+  // does not undo a choice made in the menu. The rest of the address stays as it is.
+  function matchLink() {
+    if (!linkLang() || linkLang() === S.lang) return;
+    try {
+      const { search, hash } = global.location;
+      const parts = search.slice(1).split('&');
+      parts[parts.findIndex((p) => new URLSearchParams(`?${p}`).has('lang'))] = `lang=${S.lang}`;
+      global.history.replaceState(global.history.state, '', `?${parts.join('&')}${hash || ''}`);
+    } catch (_) { /* refused: the choice holds for this visit */ }
+  }
+
+  // The link's language, else the one chosen here, else the browser's own first language,
+  // else English.
   function firstLang() {
+    if (linkLang()) return linkLang();
     let v = null;
     try { v = S.storage.getItem(LANG_KEY); } catch (_) { /* refused */ }
     if (v === 'en' || v === 'it') return v;
@@ -3021,17 +3130,18 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     }
   }
 
-  // Past activities, newest first, deduplicated case-sensitively (as v1 does:
-  // no trimming or case-folding of stored names), at most six.
-  function pastActivities() {
+  // Every activity there is a result of, the latest first, each once (case-sensitively, as v1
+  // does: no trimming or case-folding of stored names).
+  function allActivities() {
     const recs = store.load(S.storage).assessments.slice()
       .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
     const seen = new Set();
     for (const r of recs) {
-      if (typeof r.activity === 'string' && r.activity.trim()) seen.add(r.activity);
+      if (activityOf(r).trim()) seen.add(activityOf(r));
     }
-    return Array.from(seen).slice(0, 6);
+    return Array.from(seen);
   }
+  const pastActivities = () => allActivities().slice(0, 6);   // the ones on the start page
 
   // "Book jacket" (R21): the book as a 3D object beside the book's own promise, set as
   // a quote over the authors' names, and the form on a white card. Phones stack the
@@ -3041,9 +3151,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     const host = $('#view-start');
     host.replaceChildren();
     topBar(host, { brand: '16Q' });
-    const past = pastActivities();
-    // someone who has been here before: a low phone screen gives them the form first
-    const page = el('div', { class: 'start' + (past.length || S.draft ? ' start--known' : '') });
+    const page = el('div', { class: 'start' });
 
     // The link is the flat, unmoving scene (so its focus ring and hover area stay put);
     // the book inside it is a 3D object (styles.css, start). Only the cover image
@@ -3094,47 +3202,76 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     main.appendChild(flap);
 
     const card = el('div', { class: 'start__card' });
-    if (!store.available(S.storage)) card.appendChild(el('p', { class: 'start__warn' }, ui('no_storage')));
-    if (S.draft) card.appendChild(resumeButton(S.draft));
-    card.appendChild(el('h1', { class: 'start__title', tabindex: '-1' }, ui('new_assessment')));
+    const title = el('h1', { class: 'start__title', tabindex: '-1' }, ui('new_assessment'));
+    card.appendChild(title);
     card.appendChild(el('label', { class: 'start__label', for: 'activity' }, ui('assessing_prompt')));
     const input = el('input', { type: 'text', id: 'activity', class: 'field',
-      placeholder: ui('activity_example'), autocomplete: 'off', maxlength: '80' });
+      placeholder: ui('activity_example'), autocomplete: 'off', maxlength: String(ACTIVITY_MAX) });
     input.value = S.activity;
     const begin = el('button', { class: 'btn start__begin', type: 'button', id: 'begin' }, ui('begin'));
-    const chips = [];
+    let chips = [];
     const sync = () => {
       S.activity = input.value;
       begin.disabled = !input.value.trim();
+      // what it would do, when the field names the one on the Continue button
+      begin.textContent = ui(S.draft && S.draft.activity === input.value.trim() ? 'start_again' : 'begin');
       for (const c of chips) c.btn.setAttribute('aria-pressed', String(c.name === input.value));
     };
     input.addEventListener('input', sync);
     input.addEventListener('keydown', (e) => {
       // Enter that commits an input method's composition only finishes the word.
-      if (e.key === 'Enter' && !e.isComposing && !begin.disabled) begin.click();
+      // The press ends here: it must not also push the button that gets the focus.
+      if (e.key === 'Enter' && !e.isComposing && !begin.disabled) { e.preventDefault(); begin.click(); }
     });
     begin.addEventListener('click', () => { if (!begin.disabled) startAssessment(); });
 
-    if (past.length) {
-      const row = el('div', { class: 'chips', role: 'group', 'aria-label': ui('previous_activities') });
-      for (const name of past) {
-        const btn = el('button', { class: 'chip', type: 'button' }, name);   // user text: textContent only
-        btn.addEventListener('click', () => { input.value = name; sync(); });
-        chips.push({ name, btn });
-        row.appendChild(btn);
-      }
-      card.appendChild(row);
-    }
     card.appendChild(input);
     card.appendChild(begin);
 
-    const n = store.load(S.storage).assessments.length;
-    if (n > 0) {
-      const hist = el('button', { class: 'btn btn--text start__history', type: 'button' },
-                      fmt(ui('or_view_history'), n));
-      hist.addEventListener('click', () => openHistory());
-      card.appendChild(hist);
-    }
+    // What another tab can change is painted on its own, so that the book in motion and the
+    // word being typed are left alone. True when there was something to change.
+    let drawn = [], last = '';
+    paintOffer = () => {
+      offer();
+      const past = pastActivities(), n = store.load(S.storage).assessments.length;
+      const note = storageNote();
+      const now = JSON.stringify([S.draft, past, n, note]);
+      if (now === last) return false;
+      last = now;
+      const on = doc().activeElement, held = drawn.some((d) => d.contains(on));
+      drawn.forEach((d) => d.remove());
+      drawn = []; chips = [];
+      const put = (node, before) => { card.insertBefore(node, before); drawn.push(node); };
+      if (note) put(el('p', { class: 'start__warn' }, ui(note)), title);
+      if (S.draft) put(resumeButton(S.draft), title);
+      if (past.length) {
+        const row = el('div', { class: 'chips', role: 'group', 'aria-label': ui('previous_activities') });
+        for (const name of past) {
+          const btn = el('button', { class: 'chip', type: 'button' }, name);   // user text: textContent only
+          btn.addEventListener('click', () => { input.value = name; sync(); });
+          chips.push({ name, btn });
+          row.appendChild(btn);
+        }
+        put(row, input);
+      }
+      if (n > 0) {
+        const hist = el('button', { class: 'btn btn--text start__history', type: 'button' },
+                        fmt(ui('or_view_history'), n));
+        hist.addEventListener('click', () => openHistory());
+        put(hist, null);
+      }
+      // someone who has been here before: a low phone screen gives them the form first
+      page.classList.toggle('start--known', !!(past.length || S.draft));
+      sync();
+      if (held) {
+        const cls = on.getAttribute('class');
+        const again = drawn.flatMap((d) => [d, ...all(d, 'button')])
+          .find((b) => b.getAttribute('class') === cls && (cls !== 'chip' || b.textContent === on.textContent));
+        if (again) again.focus({ preventScroll: true }); else focusOffer();
+      }
+      return true;
+    };
+    paintOffer();
     main.appendChild(card);
     page.appendChild(main);
     host.appendChild(page);
@@ -3142,7 +3279,20 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     credit.appendChild(el('a', { class: 'credit__link', href: CREDIT_URL, target: '_blank', rel: 'noreferrer noopener' },
                           ui('created_by')));
     host.appendChild(credit);
-    sync();
+  }
+  let paintOffer = () => false;
+  // What was left unfinished comes first, when there is something. After a press that only
+  // brought it up it must be seen as well.
+  function focusOffer(seen = false) {
+    const h = $('#view-start .resume') || $('#view-start .start__title');
+    if (h) h.focus({ preventScroll: !seen });
+  }
+  // What there is to say of a browser that keeps nothing, or has no room for more.
+  function storageNote() {
+    const ok = store.available(S.storage);
+    unfinished();   // lets go of what another tab has gone on with
+    if (ok && !loose.size) return null;
+    return ok || kept().length || store.load(S.storage).assessments.length ? 'no_room' : 'no_storage';
   }
 
   // Every way to the start screen from another one moves focus into it, never leaving
@@ -3161,14 +3311,13 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     freeField();
     go('start');
     global.scrollTo(0, 0);
-    // what was left unfinished comes first, when there is something
-    const h = $('#view-start .resume') || $('#view-start .start__title');
-    if (h) h.focus({ preventScroll: true });
+    focusOffer();
   }
 
   // The activity of an assessment under way is on its Continue button: left in the field
   // too, it would let Begin start the same assessment again from question 1.
   function freeField() {
+    offer();
     if (S.draft && S.activity.trim() === S.draft.activity) S.activity = '';
   }
   function resumeButton(d) {
@@ -3180,26 +3329,42 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     const ico = el('span', { class: 'resume__ico', 'aria-hidden': 'true' });
     ico.innerHTML = CHEVRON_NEXT;
     b.append(words, ico);
-    b.addEventListener('click', () => {
-      if (!S.draft) return;
-      enterQuiz(S.draft);
-      S.record = draftOf;
-      mine = JSON.stringify(S.draft);
-    });
+    b.addEventListener('click', resume);
     return b;
+  }
+  // As it stands now, which another tab may have changed since the button was drawn.
+  function resume() {
+    const now = S.draft && named(unfinished(), S.draft.activity);
+    if (!now) { underFinger(); paintOffer(); focusOffer(true); return; }
+    enterQuiz(now);
+    if (!now.id) keepDraft(now.qIndex);   // from now on it has one, in every tab
   }
 
   function startAssessment() {
-    if (!S.activity.trim()) return;
-    enterQuiz({ activity: S.activity.trim(), answers: new Array(16).fill(null), qIndex: 0 });
+    const activity = S.activity.trim();
+    if (!activity) return;
+    // The one on the Continue button is started again on purpose. Any other left unfinished,
+    // or gone on with in another tab, has not been seen as it is: it is shown there first, and
+    // the reader goes on or starts again.
+    const left = named(unfinished(), activity);
+    if (left && mark(left) !== mark(S.draft)) {
+      asked = activity;
+      underFinger();
+      paintOffer();
+      focusOffer(true);
+      return;
+    }
+    enterQuiz({ activity, answers: new Array(16).fill(null), qIndex: 0 });
   }
-  function enterQuiz({ activity, answers, qIndex }) {
+  const newId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  function enterQuiz({ id, activity, answers, qIndex }) {
     cancelAdvance();
+    S.id = id || newId();
+    base = mark(inStore(activity));
     S.activity = activity;
     S.answers = answers.slice();
     S.qIndex = qIndex;
     S.record = null;
-    mine = null; displaced = null;
     S.selected = [];
     S.pulsed = [];
     show('quiz');   // first, so the question is laid out when it starts to type
@@ -3539,6 +3704,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
 
   // A choice is recorded at once; the pause lets the press land before the slide.
   function choose(v) {
+    if (catchUp()) return;   // the question on screen was no longer the one to answer
     S.busy = true;
     underFinger();
     const i = S.qIndex;
@@ -3569,6 +3735,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
 
   // Back: from the first question to the start screen (activity kept), else one question back.
   function goBack() {
+    if (catchUp()) return;
     cancelAdvance();
     if (S.qIndex === 0) { backToStart(); return; }
     turnTo(S.qIndex - 1, 'prev');
@@ -3576,7 +3743,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
   }
   // Next: over a question already answered, its answer kept.
   function goForward() {
-    if (S.busy || S.answers[S.qIndex] === null) return;
+    if (S.busy || S.answers[S.qIndex] === null || catchUp()) return;
     if (S.qIndex === 15) { finish(); return; }
     turnTo(S.qIndex + 1, 'next');
     keepDraft(S.qIndex);
@@ -3594,16 +3761,17 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
   // follows, so leaving in between loses nothing. Going back from there and answering
   // again corrects the same record.
   function saveRecord() {
-    const before = S.record && S.record.record;
     const record = {
-      id: before ? before.id : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      id: S.id,
       label: S.activity, activity: S.activity, date: new Date().toISOString(),
       lang: S.lang, answers: S.answers.slice(),
     };
     S.record = store.put(S.storage, record);
     // What the browser would not keep can still be exported while the page is open.
     S.unsaved = S.unsaved.filter((r) => r.id !== record.id);
-    if (S.record.saved) endDraft(); else { S.unsaved.push(record); draftOf = S.record; }
+    if (S.record.saved) { endDraft(); return; }
+    S.unsaved.push(record);
+    keepDraft(15, S.answers.slice(0, 15).concat(null));   // the way back to it, as it is now
   }
   function finish() {
     showResult([S.record.record], { fresh: true, saved: S.record.saved });
@@ -3946,7 +4114,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     topBar(host, { back: backToStart, title: ui('history') });
     const recs = historyRecords();
     const page = el('div', { class: 'history' });
-    hView = { heading: null, rows: [] };
+    hView = { heading: null, rows: [], recs: JSON.stringify(recs) };
 
     if (!recs.length) {
       hView.heading = el('h1', { class: 'history__title', tabindex: '-1' }, ui('history_empty'));
@@ -4082,6 +4250,16 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     return li;
   }
 
+  // Drawn again only when another tab has changed the list; the same row keeps the focus.
+  function repaintHistory() {
+    if (hView.recs === JSON.stringify(historyRecords())) return false;
+    const on = doc().activeElement, inside = $('#view-history').contains(on);
+    const which = ['box', 'del', 'no'].find((k) => hView.rows.some((x) => x[k] === on));
+    const row = which && hView.rows.find((x) => x[which] === on);
+    renderHistory();
+    if (inside) focusRow(row && row.id, which);
+    return true;
+  }
   function deleteRecord(r) {
     const ids = hView.rows.map((x) => x.id);
     const i = ids.indexOf(r.id);
@@ -4149,7 +4327,10 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
   const sinceWhen = (date) => (/^(8|11)\b/.test(date) ? ui('since_elided') : `${ui('since')} `) + date;
 
   // What an export holds: what is stored, and what this visit could not store.
-  const exportable = () => store.load(S.storage).assessments.concat(S.unsaved);
+  const exportable = () => {
+    const kept = store.load(S.storage).assessments;
+    return kept.concat(S.unsaved.filter((r) => !kept.some((k) => k.id === r.id)));   // another tab may have saved it
+  };
 
   // Draws the view from storage and S.data; never moves focus (a language switch
   // keeps it in the drawer).
@@ -4173,7 +4354,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
       page.appendChild(el('p', { class: 'data__detail' },   // user text: textContent via el()
                           names.length ? `${names.join(' · ')} — ${since}` : since));
     }
-    if (!store.available(S.storage)) page.appendChild(el('p', { class: 'data__warn' }, ui('no_storage')));
+    if (storageNote()) page.appendChild(el('p', { class: 'data__warn' }, ui(storageNote())));
 
     // ---- export (v1's mechanism: a Blob URL on a temporary download link) ----
     const exp = el('section', { class: 'data__block', 'aria-labelledby': 'data-export' });
@@ -4374,7 +4555,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     const h = $('#view-data .data__title');
     if (h) h.focus({ preventScroll: true });
     // the warning arrives with the screen, so it is said rather than left to be found
-    if (!store.available(S.storage)) announce(ui('no_storage'));
+    if (storageNote()) announce(ui(storageNote()));
   }
 
   function show(view) {
@@ -4426,6 +4607,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
       else if (drawerIsOpen()) closeDrawer();
       else if (onBack) onBack();
     }
+    matchLink();   // the entry gone back to has an address of its own
     trackHistory();
   }
 
@@ -4533,6 +4715,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
       langs.appendChild(b);
     }
     d.appendChild(langs);
+    d.appendChild(el('p', { class: 'drawer__version' }, '16Q v4'));   // build.js
   }
 
   function openDrawer(opener) {
@@ -4560,6 +4743,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     if (restore) restoreFocus(drawerOpener);
     drawerOpener = null;
     trackHistory();
+    if (behind) global.setTimeout(look, 0);
   }
 
   // ---------- language ----------
@@ -4568,6 +4752,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     S.lang = lang;
     try { S.storage.setItem(LANG_KEY, lang); } catch (_) { /* refused: it holds for this visit */ }
     doc().documentElement.setAttribute('lang', lang);
+    matchLink();
     if (render[S.view]) render[S.view]();
     if (drawerIsOpen()) buildDrawer();
   }
@@ -4622,6 +4807,7 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     if (restore) restoreFocus(essayOpener);
     essayOpener = null;
     trackHistory();
+    if (behind) global.setTimeout(look, 0);
   }
 
   // null when the essay does not exist, so callers can skip the button.
@@ -4647,6 +4833,11 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     return b;
   }
 
+  // Enter held down is one press: its repeats must not push whatever has the focus by then.
+  function dropHeldEnter(e) {
+    if (e.key === 'Enter' && e.repeat && !e.isComposing) { e.preventDefault(); e.stopPropagation(); }
+  }
+
   // ---------- init ----------
   function onKeydown(e) {
     if (e.key === 'Escape') {
@@ -4662,8 +4853,8 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     S.storage = storage || null;
     S.taught = readTaught();
     readUsed();
-    S.draft = readDraft();
     S.lang = firstLang();
+    openLink();
     doc().documentElement.setAttribute('lang', S.lang);
     const sc = $('#scrim');
     if (sc) { sc.hidden = true; sc.addEventListener('click', () => closeDrawer()); }
@@ -4672,11 +4863,15 @@ html:has(#view-history:not([hidden]) .hbar) { scroll-padding-bottom: 96px; }
     const ess = $('#essay');
     if (ess) ess.hidden = true;
     doc().addEventListener('click', dropSecondTap, true);
+    doc().addEventListener('keydown', dropHeldEnter, true);
     doc().addEventListener('keydown', onKeydown);
+    doc().addEventListener('visibilitychange', () => { if (!doc().hidden) look(); });
     doc().addEventListener('keydown', onQuizKey);
     if (typeof global.addEventListener === 'function') {
       global.addEventListener('resize', cueNow);
       global.addEventListener('popstate', onPopState);
+      global.addEventListener('pageshow', (e) => { if (e.persisted) look(); });
+      global.addEventListener('storage', (e) => { if (!e.key || /^16q\.v/.test(e.key)) look(); });   // not the probe for room
     }
     // a reload in the middle of an assessment lands on the entry it had added
     extra = !!(global.history && global.history.state && global.history.state.q16);

@@ -1,4 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://morano.it/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://morano.it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://morano.it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://morano.it/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://morano.it/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://morano.it/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://morano.it/"/>
+  </url>
+  <url>
+    <loc>https://morano.it/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://morano.it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://morano.it/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://morano.it/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://morano.it/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://morano.it/"/>
+  </url>
+  <url>
+    <loc>https://morano.it/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://morano.it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://morano.it/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://morano.it/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://morano.it/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://morano.it/"/>
+  </url>
+  <url>
+    <loc>https://morano.it/it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://morano.it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://morano.it/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://morano.it/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://morano.it/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://morano.it/"/>
+  </url>
 </urlset>
