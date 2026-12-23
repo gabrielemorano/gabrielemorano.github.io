@@ -87,6 +87,9 @@ header>a img{width:32px;height:auto;display:block}
 .mark{width:46px;aspect-ratio:12/11;flex:none}.mark a,.mark img{display:block;width:100%;height:auto}
 .mark .afloat{position:fixed;z-index:9;top:16px;left:max(10px,calc(max(0px,(100vw - 1240px)/2) + clamp(20px,5vw,72px) - 80px));width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
 .mark .afloat img{width:32px}
+/* It floats over text and pictures, so no white glow or wide shadow: they would veil what scrolls behind it, cut square by the window's corner. */
+.mark .afloat::before{box-shadow:0 0 0 1px rgb(140 153 178/.16),0 1px 2px rgb(104 118 146/.2),1px 3px 9px -1px rgb(104 118 146/.4),inset 1.5px 1.5px 1px #fff,inset -1.5px -1.5px 2px rgb(140 153 178/.17)}
+.mark .afloat::after{box-shadow:inset 5px 5px 10px rgb(140 153 178/.44),inset 2px 2px 4px rgb(140 153 178/.26),inset -5px -5px 10px #fff,0 0 0 1px rgb(140 153 178/.16)}
 #experience{scroll-margin-top:84px}
 @media(prefers-reduced-motion:no-preference){.mark .afloat{animation:arrive .2s var(--out)}}@keyframes arrive{from{opacity:0;transform:scale(.9)}}
 nav{display:flex;align-items:center;gap:clamp(14px,2.6vw,38px);font-size:15.5px;font-weight:500}
