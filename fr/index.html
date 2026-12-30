@@ -152,6 +152,8 @@ h2{font-size:clamp(34px,4.6vw,64px);margin-bottom:30px;padding-left:var(--inset)
 .track{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:92px;border-radius:46px;touch-action:pan-y;margin-bottom:clamp(18px,2.4vw,30px);cursor:pointer}
 .thumb{position:absolute;left:var(--rail);top:var(--rail);bottom:var(--rail);width:calc((100% - 2*var(--rail))/3);border-radius:46px;cursor:grab;will-change:transform}
 .track button{position:relative;font-size:clamp(14px,1.7vw,21px);font-weight:500;line-height:1.12;letter-spacing:-.02em;padding-inline:12px;pointer-events:none;color:var(--soft)}
+/* Below this width not all three names fit on one line, so each one breaks after its first word and they match. */
+@media (max-width:559px){.track button{word-spacing:100vw}}
 .track button{border-radius:46px;transition:color .15s ease}.track button:is([aria-selected=true],.near){color:var(--ink)}.turning button:not(.near){color:var(--soft)}
 #career .panel{align-content:start;display:grid;grid-template-columns:1.7fr 1fr;gap:20px clamp(28px,4vw,56px);align-items:start}
 #career h3{grid-column:1/-1;font-size:25px}
