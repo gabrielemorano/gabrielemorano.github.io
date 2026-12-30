@@ -124,12 +124,11 @@ h2{font-size:clamp(34px,4.6vw,64px);margin-bottom:30px;padding-left:var(--inset)
 .track button{border-radius:46px;transition:color .15s ease}.track button:is([aria-selected=true],.near){color:var(--ink)}.turning button:not(.near){color:var(--soft)}
 #career .panel{align-content:start;display:grid;grid-template-columns:1.7fr 1fr;gap:20px clamp(28px,4vw,56px);align-items:start}
 #career h3{grid-column:1/-1;font-size:25px}
-#career .panel>p{color:var(--soft);max-width:36em}
-dl{margin:0;display:grid;gap:18px}dt{color:var(--soft);font-size:15.5px}dd{margin:0;font-weight:600;font-size:16px;line-height:1.35}
-/* Company and scope stand side by side, so the display is only as tall as its text. On wide screens the company column just holds the three startups on two lines, the text gets the rest, and all three columns share the same lines. */
-@media screen and (min-width:360px){#career dl{grid-template-columns:1.5fr 1fr;gap:16px}#career{padding-block:20px}#career .panel{grid-template-columns:minmax(0,1fr);row-gap:16px}}
-@media screen and (min-width:560px){#career dl{grid-template-columns:234px 1fr}}
-@media screen and (min-width:1000px){#career{padding-block:26px}#career .panel{grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:baseline}#career dl{grid-template-columns:234px 126px;gap:20px}#career dt,#career dd{line-height:25.5px}}
+#career .panel>p{color:var(--soft);max-width:38em}
+dl{margin:0}dt{color:var(--soft);font-size:15.5px}dd{margin:0;font-weight:600;font-size:16px;line-height:1.35}
+/* The company stands below the text on small screens and beside it on wide ones, on the same lines, so the display is only as tall as its text. */
+@media screen and (min-width:360px){#career{padding-block:20px}#career .panel{grid-template-columns:minmax(0,1fr);row-gap:16px}}
+@media screen and (min-width:1000px){#career{padding-block:26px}#career .panel{grid-template-columns:minmax(0,1fr) 234px;column-gap:32px;align-items:baseline}#career dt,#career dd{line-height:25.5px}}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:clamp(44px,5vw,68px);padding-inline:var(--inset)}.facts p{max-width:32em}
 .facts h3{font-size:25px;margin-bottom:9px}.facts p{color:var(--soft)}
 
@@ -207,7 +206,7 @@ h2,.book h2{font-size:20pt;margin:0 0 10pt;break-after:avoid}#experience,#projec
 .js .sr{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
 #career h3,#show h3,.facts h3{display:block!important;font-size:12pt;margin:0}
 #career .panel,#show .panel{display:grid!important;content-visibility:visible;grid-area:auto;break-inside:avoid}
-#career .panel{grid-template-columns:1.6fr 1fr;gap:4pt 20pt}#career .panel>p,#career dl dd,.facts p,#show p,.about p{font-size:10.5pt}dt{font-size:9pt}dl{gap:4pt}
+#career .panel{grid-template-columns:1.6fr 1fr;gap:4pt 20pt}#career .panel>p,#career dl dd,.facts p,#show p,.about p{font-size:10.5pt}dt{font-size:9pt}
 .js .stack>section{display:grid;gap:8pt;break-inside:avoid}#show .panel{grid-template-columns:12mm 1fr auto;gap:10pt}#show img{height:10mm}#show h4{font-size:12pt}#show p{margin-top:1pt;max-width:none}
 #show .key,.go .key{padding:0;font-size:0;font-weight:400}#show .key{grid-column:auto;text-align:right}#show .key::after,.go .key::after{content:attr(href);position:static;opacity:1;font-size:9pt}
 .facts{margin-top:16pt}.facts,.book{break-inside:avoid}.book{display:block}.card>p:first-child{font-size:10.5pt}.about{margin:4pt 0 0}.about p{max-width:none}.go{margin-top:4pt}
