@@ -9,6 +9,7 @@
 <script>{const dark=matchMedia('(prefers-color-scheme:dark)'),icon=document.querySelector('link[rel=icon]'),black=icon.href,set=()=>{icon.href=dark.matches?'/assets/favicon-dark.png':black};if(dark.matches)set();dark.addEventListener?.('change',set)}</script>
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
 <meta name="theme-color" content="#fefefe">
+<script>{let look;try{look=localStorage.getItem('home.theme')}catch{}if(look?look==='dark':matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.dataset.look='dark';document.querySelector('meta[name=theme-color]').content='#2c2f36'}}</script>
 <style>
 @font-face{font-family:'Hanken Grotesk';font-weight:400 600;font-display:swap;src:url(/assets/fonts/hanken-grotesk.woff2) format('woff2')}
 /* Two sheets of white paper, lit from the top left. The page is the top sheet; .in is an opening in it and shows the sheet below.
@@ -214,6 +215,56 @@ h2,.book h2{font-size:20pt;margin:0 0 10pt;break-after:avoid}#experience,#projec
 .facts{margin-top:16pt}.facts,.book{break-inside:avoid}.book{display:block}.card>p:first-child{font-size:10.5pt}.about{margin:4pt 0 0}.about p{max-width:none}.go{margin-top:4pt}
 footer{padding:20pt 0 0}footer div{margin:0}
 }
+
+/* The switch for the look, under the knob. */
+.side{display:grid;justify-items:center;gap:clamp(14px,1.6vw,20px)}
+.flip{--rail:4px;position:relative;width:196px;height:46px;border-radius:23px;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.flip .thumb{width:calc((100% - 2*var(--rail))/2);border-radius:19px}.flip:active{cursor:grabbing}.flip:active .thumb{scale:.985;transition-duration:.1s}
+.flip button{position:absolute;inset:0;width:100%;border-radius:23px;display:grid;grid-template-columns:1fr 1fr;align-items:center;pointer-events:none;font-size:15.5px;font-weight:500;color:var(--soft)}
+.flip span{transition:color .15s ease}.flip span.now{color:var(--ink);font-weight:600}
+@media(forced-colors:active){.flip span.now{forced-color-adjust:none;color:HighlightText}}
+@media print{.flip{display:none!important}}
+/* Changing the look: paper, shadows and text fade in place, so nothing covers the page and every press arrives. */
+@property --ink{syntax:'<color>';inherits:true;initial-value:#23272f}@property --soft{syntax:'<color>';inherits:true;initial-value:#555c68}
+.fading{transition:--ink .22s ease,--soft .22s ease}
+.fading :is(body,.in,.up),.fading .tap::before,.fading .tap::after{transition:background-color .22s ease,box-shadow .22s ease,opacity .22s ease,transform .22s var(--out),scale .2s var(--out)}
+.fading img{transition:filter .22s ease,opacity .22s ease}.fading :is(.track button,.flip span){transition:none}
+
+/* The dark look: the same two sheets in charcoal paper, under the same light. On dark paper a shadow alone is hard to see,
+   so the edges that face the light (top left of a piece, bottom right of an opening) also catch a little of it. Paper prints stay white. */
+@media screen{
+:root[data-look=dark]{color-scheme:dark;--ink:#eceef2;--soft:#b0b6c1;--g:#2c2f36;--below:#22242a;--sunk:#282b31;--c:0 0 0;
+--cut:inset 0 0 0 .5px rgb(0 0 0/.3),inset 1px 1.5px 1.5px rgb(0 0 0/.42),inset 2px 3px 5px -1px rgb(0 0 0/.3),.5px 1px 0 rgb(255 255 255/.07);
+--edge:inset 0 0 0 .5px rgb(0 0 0/.16),inset 1.25px 1.75px 1.5px rgb(0 0 0/.52),inset 2px 3px 4px -.5px rgb(0 0 0/.36),inset 4px 5px 9px -4px rgb(0 0 0/.35),.5px .75px 0 rgb(255 255 255/.08);
+--lay:0 0 0 .5px rgb(0 0 0/.3),.5px 1px 1px rgb(0 0 0/.4),1.5px 2.5px 4px -.5px rgb(0 0 0/.42),3px 6px 10px -4px rgb(0 0 0/.5),inset .5px .75px 0 rgb(255 255 255/.13);
+--piece:.25px .5px 1px rgb(0 0 0/.5),inset .5px .75px 0 rgb(255 255 255/.11)}
+[data-look=dark] ::selection{background:#4d5a73;color:var(--ink)}
+/* At rest only the shaded side of an opening shows: an even dark ring would look like an outline. */
+[data-look=dark] .tap:not(:active,[aria-current=true],.on,.near)::before{background:#292c32}[data-look=dark] .cap:active .tap::before{background:var(--below)}
+/* The dark jacket needs a lighter sheet behind it. */
+[data-look=dark] .face{background:#535a66}
+[data-look=dark] .face img{filter:drop-shadow(1px 2px 2px rgb(0 0 0/.28)) drop-shadow(4px 6px 9px rgb(0 0 0/.2))}
+[data-look=dark] :is(.mark img,header>a img){filter:invert(1)}
+[data-look=dark] .knob::before{box-shadow:0 0 0 1px rgb(255 255 255/.07)}
+[data-look=dark] .knob i::after{background:#98a5bd;box-shadow:inset 1px 1.5px 2px rgb(10 14 24/.6)}
+[data-look=dark] .slot input{caret-color:#a3b0c8}[data-look=dark] .slot input::placeholder{color:#979eab}
+[data-look=dark] .mark .afloat::after{box-shadow:0 0 0 1px rgb(0 0 0/.25),var(--lay)}
+[data-look=dark] .mark .afloat:active::after{box-shadow:0 0 0 1px rgb(0 0 0/.25),var(--edge)}
+/* Four logos are too dark for charcoal paper, so they are lifted. At rest all the keys are grey, as on white. */
+[data-look=dark] #show img[src*=maptero],[data-look=dark] .cap img[src*=maptero]{--lift:brightness(1.3)}
+[data-look=dark] #show img[src*=lullabyss],[data-look=dark] .cap img[src*=lullabyss]{--lift:brightness(1.45) contrast(1.05)}
+[data-look=dark] #show img[src*=teamterlock],[data-look=dark] .cap img[src*=teamterlock]{--lift:brightness(1.95)}
+[data-look=dark] #show img[src*=ethernal],[data-look=dark] .cap img[src*=ethernal]{--lift:brightness(2.1)}
+[data-look=dark] #show img,[data-look=dark] .quiet:is(.on,:active,:focus-visible) img{filter:var(--lift,none)}
+[data-look=dark] .quiet:not(.on,:active,:focus-visible) img{filter:var(--lift,brightness(1)) grayscale(1) brightness(1.35) contrast(.8);opacity:.8}
+@media(hover:hover) and (pointer:fine){
+[data-look=dark] .quiet:not(.on,:active,:focus-visible):hover img{filter:var(--lift,none);opacity:1}
+[data-look=dark] .tap:not([aria-current=true],.on,:active):hover::after,[data-look=dark] .cap:not(.on,:active):hover .tap::after{box-shadow:var(--piece),inset 1px 1.5px 2px rgb(0 0 0/.42),inset 2.5px 4px 7px -1.5px rgb(0 0 0/.36)}
+[data-look=dark] .stack .tap:not(:active):hover::after,[data-look=dark] .mark .afloat:not(:active):hover::after{background:var(--g);box-shadow:0 0 0 .5px rgb(0 0 0/.4),.25px .5px 1px rgb(0 0 0/.5)}
+}
+}
+/* High contrast keeps the visitor's own colours and the logo on its white plate. */
+@media(forced-colors:active){[data-look=dark] :is(.mark,header>a,.face,#show,.cap) img{filter:none!important}}
 
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 header{width:100%}
